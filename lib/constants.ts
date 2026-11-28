@@ -9,6 +9,9 @@ import type {
   NavLink,
 } from './types';
 
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/nudgli/id6790025057';
+export const APP_STORE_APP_ID = '6790025057';
+
 export const BRAND = {
   colors: {
     navy: '#0B1D3A',

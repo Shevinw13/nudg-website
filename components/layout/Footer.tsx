@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 
 export function Footer() {
   return (
@@ -23,33 +24,10 @@ export function Footer() {
           {/* Column 2: App Store Download */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-lightGray mb-4">
-              Get Notified
+              Get the App
             </h3>
-            <p className="text-xs text-white/50 mb-3">Coming soon to the App Store</p>
-            <a
-              href="#beta"
-              className="inline-flex items-center gap-2 min-h-[44px] bg-white text-navy px-4 py-2.5 rounded-lg font-semibold text-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-              aria-label="Join the Nudgli waitlist — coming soon to the App Store"
-            >
-              <svg
-                width="20"
-                height="24"
-                viewBox="0 0 20 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16.5 12.5c0-3.5 2.5-4.5 2.5-4.5s-1.5-2-3.5-2.5c-2-.5-3 .5-3.5.5s-2-1-3.5-.5C6.5 6 5 8 5 10.5c0 4 3 8.5 5.5 8.5 1 0 1.5-.5 2.5-.5s1.5.5 2.5.5c2 0 4-3 4.5-5 0 0-2.5-1-3.5-1.5z"
-                  fill="#0B1D3A"
-                />
-                <path
-                  d="M13 4c.5-1.5-.5-3-1.5-4 0 0-2 .5-2.5 2.5s1 3 1.5 3c.5 0 2-0.5 2.5-1.5z"
-                  fill="#0B1D3A"
-                />
-              </svg>
-              Join the Waitlist
-            </a>
+            <AppStoreBadge />
+            <p className="text-xs text-white/50 mt-3">Available for iPhone in the US</p>
           </div>
 
           {/* Column 3: Links */}

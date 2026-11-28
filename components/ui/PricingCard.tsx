@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { APP_STORE_URL } from "@/lib/constants";
 
 interface PricingCardProps {
   tier: string;
@@ -48,8 +49,14 @@ export function PricingCard({
           ))}
         </ul>
       )}
-      <Button variant={highlighted ? "primary" : "outline"} href="#beta" className="w-full">
-        Join the Waitlist
+      <Button
+        variant={highlighted ? "primary" : "outline"}
+        href={APP_STORE_URL}
+        newTab
+        ariaLabel={`Download Nudgli on the App Store (${tier} plan)`}
+        className="w-full"
+      >
+        Download on the App Store
       </Button>
     </div>
   );

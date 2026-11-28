@@ -14,6 +14,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   ...homeMetadata,
+  // Apple Smart App Banner: <meta name="apple-itunes-app" content="app-id=6790025057">
+  itunes: { appId: '6790025057' },
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },

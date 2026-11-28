@@ -7,6 +7,7 @@ interface ButtonProps {
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  newTab?: boolean;
 }
 
 const variantStyles: Record<ButtonProps["variant"], string> = {
@@ -28,6 +29,7 @@ export function Button({
   children,
   className = "",
   ariaLabel,
+  newTab = false,
 }: ButtonProps) {
   const baseStyles =
     "inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
@@ -36,7 +38,12 @@ export function Button({
 
   if (href) {
     return (
-      <a href={href} className={classes} aria-label={ariaLabel}>
+      <a
+        href={href}
+        className={classes}
+        aria-label={ariaLabel}
+        {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         {children}
       </a>
     );

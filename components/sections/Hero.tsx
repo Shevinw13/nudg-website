@@ -1,5 +1,5 @@
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { Button } from "@/components/ui/Button";
+import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
 import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
@@ -63,15 +63,9 @@ export function Hero() {
 
           {/* App Store CTA */}
           <AnimateOnScroll animation="fade-slide-up" delay={300}>
-            <div className="mt-10 flex justify-center">
-              <Button
-                variant="primary"
-                size="lg"
-                href="#beta"
-                ariaLabel="Join the Nudgli waitlist"
-              >
-                Join the Waitlist
-              </Button>
+            <div className="mt-10 flex flex-col items-center lg:items-start gap-2">
+              <AppStoreBadge />
+              <p className="text-sm text-gray-500">Available for iPhone in the US</p>
             </div>
           </AnimateOnScroll>
         </div>
