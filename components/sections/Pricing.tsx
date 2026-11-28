@@ -1,7 +1,6 @@
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { PricingCard } from "@/components/ui/PricingCard";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 import { PRICING_TIERS } from "@/lib/constants";
 
 export function Pricing() {
@@ -18,14 +17,14 @@ export function Pricing() {
         </AnimateOnScroll>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
         {/* On mobile, Growth (highlighted) renders first via order classes */}
         {PRICING_TIERS.map((tier, index) => (
           <AnimateOnScroll
             key={tier.id}
             animation="fade-slide-up"
             delay={index * 100}
-            className={tier.highlighted ? "order-first md:order-none" : ""}
+            className={`h-full ${tier.highlighted ? "order-first md:order-none" : ""}`}
           >
             <PricingCard
               tier={tier.name}
@@ -40,11 +39,7 @@ export function Pricing() {
         ))}
       </div>
 
-      <div className="flex justify-center mt-12">
-        <AppStoreBadge />
-      </div>
-
-      <div className="text-center text-sm text-gray-500 mt-8 space-y-1">
+      <div className="text-center text-sm text-gray-500 mt-10 space-y-1">
         <p>Try Review Shield free for 7 days, included with Growth and Pro · Every paid plan has a 7-day free trial · SMS activates after your first payment</p>
         <p>Reached your monthly SMS limit? Upgrade anytime — your plan resets at the start of each billing cycle.</p>
         <p>Cancel anytime · Subscriptions managed through the Apple App Store</p>

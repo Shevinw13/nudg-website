@@ -1,6 +1,3 @@
-import { Button } from "@/components/ui/Button";
-import { APP_STORE_URL } from "@/lib/constants";
-
 interface PricingCardProps {
   tier: string;
   price: string;
@@ -22,7 +19,7 @@ export function PricingCard({
 }: PricingCardProps) {
   return (
     <div
-      className={`bg-white rounded-2xl p-8 shadow-sm relative hover:shadow-lg hover:-translate-y-1 transition-all duration-200 ${
+      className={`bg-white rounded-2xl p-8 shadow-sm relative h-full hover:shadow-lg hover:-translate-y-1 transition-all duration-200 ${
         highlighted
           ? "border-2 border-teal md:scale-105 shadow-lg"
           : "border border-lightGray"
@@ -49,15 +46,6 @@ export function PricingCard({
           ))}
         </ul>
       )}
-      <Button
-        variant={highlighted ? "primary" : "outline"}
-        href={APP_STORE_URL}
-        newTab
-        ariaLabel={`Download Nudgli on the App Store (${tier} plan)`}
-        className="w-full"
-      >
-        Download on the App Store
-      </Button>
     </div>
   );
 }

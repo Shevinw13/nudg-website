@@ -63,7 +63,7 @@ export function Hero() {
 
           {/* App Store CTA */}
           <AnimateOnScroll animation="fade-slide-up" delay={300}>
-            <div className="mt-10 flex flex-col items-center lg:items-start gap-2">
+            <div className="mt-10 flex flex-col items-center gap-2">
               <AppStoreBadge />
               <p className="text-sm text-gray-500">Available for iPhone in the US</p>
             </div>

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 
 export function Footer() {
   return (
     <footer className="bg-navy text-white border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 lg:py-16">
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8">
           {/* Column 1: Logo + Tagline */}
           <div className="lg:col-span-1">
             {/* Nudgli logo */}
@@ -19,15 +18,6 @@ export function Footer() {
             <p className="text-teal text-sm font-medium">
               Your best customers want to help. They just need a nudge.
             </p>
-          </div>
-
-          {/* Column 2: App Store Download */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-lightGray mb-4">
-              Get the App
-            </h3>
-            <AppStoreBadge />
-            <p className="text-xs text-white/50 mt-3">Available for iPhone in the US</p>
           </div>
 
           {/* Column 3: Links */}
