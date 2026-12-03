@@ -124,7 +124,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'starter',
     name: 'Starter',
-    price: '$9.99/mo',
+    price: '$19.99/mo',
     smsQuota: '50 SMS/month',
     description: 'Solo operators just getting started',
     highlighted: false,
@@ -133,7 +133,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'growth',
     name: 'Growth',
-    price: '$29.99/mo',
+    price: '$39.99/mo',
     smsQuota: '200 SMS/month',
     description: 'Growing businesses with steady clients',
     highlighted: true,
@@ -143,8 +143,8 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'pro',
     name: 'Pro',
-    price: '$49.99/mo',
-    smsQuota: '1,000 SMS/month',
+    price: '$69.99/mo',
+    smsQuota: '500 SMS/month',
     description: 'High-volume service businesses',
     highlighted: false,
     features: ['Everything in Growth', 'Priority support', 'Higher SMS volume'],
