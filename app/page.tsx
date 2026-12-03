@@ -7,17 +7,21 @@ import { SocialProof } from '@/components/sections/SocialProof';
 import { Comparison } from '@/components/sections/Comparison';
 import { Pricing } from '@/components/sections/Pricing';
 import { BottomCta } from '@/components/sections/BottomCta';
+import { WhatToExpect } from '@/components/sections/WhatToExpect';
+import { Faq } from '@/components/sections/Faq';
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <HowItWorks />
+      <WhatToExpect />
       <SmsDemo />
       <Features />
       <ReviewShield />
       <SocialProof />
       <Comparison />
+      <Faq />
       <Pricing />
       <BottomCta />
     </>

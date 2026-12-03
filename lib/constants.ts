@@ -80,7 +80,7 @@ export const FEATURES: Feature[] = [
     id: 'customers',
     icon: 'inbox',
     title: 'Your Customers, Remembered',
-    description: 'Every customer you text builds a record automatically — ratings, feedback, and history. Add private notes for next time. No setup, it just builds itself.',
+    description: 'Every customer you text builds a record automatically — ratings, feedback, job notes, addresses and history. No setup, it just builds itself.',
   },
   {
     id: 'notifications',

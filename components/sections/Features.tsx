@@ -37,9 +37,9 @@ const KEY_FEATURES = [
   {
     icon: "inbox",
     title: "Your Customers, Remembered",
-    description: "Every customer you text builds a record automatically — ratings, feedback, history, and private notes. No setup, no data entry. It just builds itself as you work.",
+    description: "Every customer you text builds a record automatically — ratings, feedback, job notes, addresses and history. No setup, no data entry. It just builds itself as you work.",
     screen: "/images/mockups/app-history.png",
-    screenAlt: "Nudgli customer view showing interaction history, ratings, and notes for a customer",
+    screenAlt: "Nudgli customer view showing interaction history, ratings, job notes and address for a customer",
   },
   {
     icon: "star",
