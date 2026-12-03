@@ -8,7 +8,7 @@ const STEPS = [
   },
   {
     title: "Explore Review Shield free for 7 days",
-    description: "See your Google rating and any reviews that may break Google's rules, right away.",
+    description: "See your Google rating and any negative reviews that may break Google's rules, right away. We walk you through reporting eligible ones to Google for removal.",
   },
   {
     title: "Choose a plan",
