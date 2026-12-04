@@ -26,7 +26,7 @@ function Burst({ text, className = "", color = "#FBBF24" }: { text: string; clas
       <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[3px_3px_0_#0B1D3A]">
         <polygon points={points} fill={color} stroke="#0B1D3A" strokeWidth="3" strokeLinejoin="round" />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-[13px] font-black italic text-navy tracking-tight leading-none text-center">
+      <span className={`absolute inset-0 flex items-center justify-center px-3 ${text.length > 7 ? "text-[10px]" : "text-[13px]"} font-black italic text-navy tracking-tight leading-none text-center`}>
         {text}
       </span>
     </div>
@@ -221,69 +221,145 @@ export function HowItWorks() {
             </AnimateOnScroll>
           ))}
         </div>
-
-        {/* Always-on extras */}
-        <AnimateOnScroll animation="fade-slide-up" delay={200}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className={`${PANEL} px-5 py-4 flex items-center gap-4`}>
-              <span className="w-10 h-10 shrink-0 rounded-xl bg-mint border-2 border-navy flex items-center justify-center">
-                <Icon name="users" size={20} className="text-navy" ariaHidden />
-              </span>
-              <p className="text-sm text-navy">
-                <span className="font-black">Every customer is saved to your list</span> with their rating, job notes and history.
-              </p>
-            </div>
-            <div className={`${PANEL} px-5 py-4 flex items-center gap-4`}>
-              <span className="w-10 h-10 shrink-0 rounded-xl bg-mint border-2 border-navy flex items-center justify-center">
-                <Icon name="shield" size={20} className="text-navy" ariaHidden />
-              </span>
-              <p className="text-sm text-navy">
-                <span className="font-black">Review Shield watches your Google page</span> and flags reviews that may break Google&apos;s rules.
-              </p>
-            </div>
-          </div>
-        </AnimateOnScroll>
       </div>
 
-      {/* The Nudgli Difference (merged from the former SmsDemo section) */}
+      {/* The Nudgli Difference: the owner decides who gets the Google link */}
       <AnimateOnScroll animation="fade-slide-up">
-        <div className="text-center mt-16 mb-10">
-          <h3 className="text-2xl md:text-3xl font-bold text-navy">
-            The Nudgli Difference
+        <div className="text-center mt-20 mb-12">
+          <p className="text-sm font-black uppercase tracking-wider text-teal">The Nudgli Difference</p>
+          <h3 className="mt-2 text-3xl md:text-4xl lg:text-5xl font-bold text-navy">
+            You decide who gets your Google link.
           </h3>
-          <p className="mt-4 text-lg text-gray-500 max-w-xl mx-auto">
-            One text after every job. See how every customer feels in real time — then decide exactly who to send your Google review link to. All with one tap.
+          <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
+            Every rating comes to you first. See how each customer feels, then choose the next move with one tap.
           </p>
         </div>
       </AnimateOnScroll>
 
-      <AnimateOnScroll animation="fade-slide-up" delay={150}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          <div className="bg-white rounded-2xl border-[3px] border-navy shadow-[6px_6px_0_0_#0B1D3A] p-8 lg:p-10 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-2 bg-teal border-b-[3px] border-navy" />
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-lg">⭐⭐⭐⭐⭐</span>
-              <span className="bg-mint text-teal rounded-full px-3 py-1 text-sm font-semibold">Real-Time Ratings</span>
-            </div>
-            <h4 className="text-xl font-bold text-navy mb-3">→ See Every Rating. You Choose Who Gets Your Google Link.</h4>
-            <p className="text-navy/60 text-sm leading-relaxed">
-              Every rating shows up in your dashboard instantly. See who loved the job, then send your Google review link to any customer with one tap — right when the experience is freshest. You&apos;re in control of who you ask, and when.
-            </p>
+      <AnimateOnScroll animation="fade-slide-up" delay={100}>
+        <div className={`${PANEL} max-w-6xl mx-auto p-5 md:p-8`}>
+          <Burst text="YOUR CALL!" className="-top-9 -right-2 md:-right-6 !w-24 !h-24" />
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <span className="bg-white border-[2.5px] border-navy rounded-full px-4 py-1.5 text-sm font-black text-navy shadow-[3px_3px_0_0_#0B1D3A]">
+              A rating comes in…
+            </span>
           </div>
 
-          <div className="bg-white rounded-2xl border-[3px] border-navy shadow-[6px_6px_0_0_#0B1D3A] p-8 lg:p-10 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-2 bg-amber-300 border-b-[3px] border-navy" />
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-lg">💬</span>
-              <span className="bg-amber-50 text-amber-700 rounded-full px-3 py-1 text-sm font-semibold">Private Feedback</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-xl border-[2.5px] border-navy bg-mint p-5 flex flex-col">
+              <p className="text-amber-400 text-xl tracking-wider">★★★★★</p>
+              <h4 className="mt-2 text-lg font-black text-navy leading-tight">Loved it? Send your Google link.</h4>
+              <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
+                Tap once and your Google review link goes out while the job is still fresh. Happy customers turn into 5-star reviews.
+              </p>
+              <div className="mt-4 rounded-lg bg-teal border-2 border-navy text-white text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0B1D3A]">
+                Send Google Link
+              </div>
             </div>
-            <h4 className="text-xl font-bold text-navy mb-3">→ Catch Problems Before They Go Public</h4>
-            <p className="text-navy/60 text-sm leading-relaxed">
-              Low ratings automatically prompt customers to share what went wrong — privately, in your inbox. You see the issue, call them back, and fix it. That unhappy customer becomes a loyal one instead of a 1-star review.
-            </p>
+
+            <div className="rounded-xl border-[2.5px] border-navy bg-amber-50 p-5 flex flex-col">
+              <p className="text-amber-400 text-xl tracking-wider">★★<span style={{ color: "#D1D5DB" }}>★★★</span></p>
+              <h4 className="mt-2 text-lg font-black text-navy leading-tight">Not happy? Make it right, fast.</h4>
+              <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
+                Their feedback lands in your inbox, not on the internet. Call or text them back, fix the problem, and win them back while it&apos;s still a private conversation.
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <div className="rounded-lg bg-white border-2 border-navy text-navy text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0B1D3A]">Call</div>
+                <div className="rounded-lg bg-white border-2 border-navy text-navy text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0B1D3A]">Mark Resolved</div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border-[2.5px] border-navy bg-white p-5 flex flex-col" style={HALFTONE}>
+              <p className="text-xl">⚡</p>
+              <h4 className="mt-2 text-lg font-black text-navy leading-tight">Know it went great? Skip the rating.</h4>
+              <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
+                Customer told you they loved it on the spot? Use Direct Google mode to send your review link right away.
+              </p>
+              <div className="mt-4 rounded-lg bg-navy border-2 border-navy text-white text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0CBFA6]">
+                Direct Google Link
+              </div>
+            </div>
           </div>
         </div>
       </AnimateOnScroll>
+
+      {/* Customers + Review Shield */}
+      <div className="max-w-6xl mx-auto mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8">
+        <AnimateOnScroll animation="fade-slide-up" className="h-full">
+          <div className={`${PANEL} h-full p-5 md:p-6 flex flex-col`}>
+            <Burst text="SAVED!" color="#5EEAD4" className="-top-8 -right-2 md:-right-5" />
+            <span className="self-start bg-mint border-[2.5px] border-navy rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-navy shadow-[3px_3px_0_0_#0B1D3A] -rotate-2">
+              Customers
+            </span>
+            <h3 className="mt-4 text-2xl font-black text-navy leading-tight">Every customer, in your pocket.</h3>
+            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+              Every customer you text is saved automatically. Name, number, address, job notes, ratings and history, all searchable. No spreadsheets, no data entry.
+            </p>
+
+            <div className="mt-5 rounded-xl border-[2.5px] border-navy p-4 space-y-3 flex-1" style={HALFTONE}>
+              <div className="bg-white rounded-lg border-2 border-navy px-3 py-2 text-xs text-gray-400">🔍 Search customers</div>
+              <div className="bg-white rounded-xl border-2 border-navy p-4 shadow-[3px_3px_0_0_#0B1D3A]">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-black text-navy">Jane Smith</p>
+                    <p className="text-xs text-gray-500">(555) 123-4567</p>
+                  </div>
+                  <span className="text-amber-400 text-sm">★★★★★</span>
+                </div>
+                <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
+                  <dt className="font-bold text-navy">Address</dt>
+                  <dd className="text-gray-600">123 Main St, Springfield</dd>
+                  <dt className="font-bold text-navy">Job</dt>
+                  <dd className="text-gray-600">Replaced water heater</dd>
+                  <dt className="font-bold text-navy">Notes</dt>
+                  <dd className="text-gray-600">Side gate code 1234. Has a friendly dog.</dd>
+                  <dt className="font-bold text-navy">Last serviced</dt>
+                  <dd className="text-gray-600">May 7</dd>
+                </dl>
+              </div>
+              <div className="bg-white rounded-lg border-2 border-navy px-3 py-2 flex items-center justify-between text-xs">
+                <span className="font-bold text-navy">Mike Johnson</span>
+                <span className="text-gray-500">Drain cleaning · Apr 22</span>
+              </div>
+            </div>
+          </div>
+        </AnimateOnScroll>
+
+        <AnimateOnScroll animation="fade-slide-up" delay={100} className="h-full">
+          <div className={`${PANEL} h-full p-5 md:p-6 flex flex-col`}>
+            <Burst text="SHIELD UP!" color="#FCA5A5" className="-top-8 -right-2 md:-right-5" />
+            <span className="self-start bg-amber-300 border-[2.5px] border-navy rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-navy shadow-[3px_3px_0_0_#0B1D3A] rotate-1">
+              Review Shield
+            </span>
+            <h3 className="mt-4 text-2xl font-black text-navy leading-tight">Fight back against unfair reviews.</h3>
+            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+              Review Shield checks your Google reviews every day, flags ones that may break Google&apos;s rules, and walks you through reporting them. For fair criticism, it drafts a professional reply. Try it free for 7 days.
+            </p>
+
+            <div className="mt-5 rounded-xl border-[2.5px] border-navy p-4 space-y-3 flex-1" style={HALFTONE}>
+              <div className="bg-white rounded-xl border-2 border-red-400 p-4 shadow-[3px_3px_0_0_#0B1D3A]">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-black text-navy">Alex P.</p>
+                  <span className="text-amber-400 text-sm">★<span style={{ color: "#D1D5DB" }}>★★★★</span></span>
+                </div>
+                <p className="mt-1 text-xs text-gray-600 italic">&ldquo;Never actually hired them, but a friend said they&apos;re overpriced.&rdquo;</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="rounded-full bg-red-50 border-2 border-red-400 text-red-600 text-[10px] font-bold px-2.5 py-0.5">May break Google&apos;s rules</span>
+                  <span className="rounded-full bg-white border-2 border-navy text-navy text-[10px] font-bold px-2.5 py-0.5">Not a real experience</span>
+                </div>
+              </div>
+              <div className="bg-white rounded-xl border-2 border-navy p-4">
+                <p className="text-xs font-black text-navy">How to report it</p>
+                <ol className="mt-2 space-y-1 text-xs text-gray-600 list-decimal list-inside">
+                  <li>Open the review on Google</li>
+                  <li>Tap &ldquo;Report review&rdquo;</li>
+                  <li>Choose the reason Nudgli suggests</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </AnimateOnScroll>
+      </div>
     </SectionWrapper>
   );
 }
