@@ -152,26 +152,26 @@ export const PRICING_TIERS: PricingTier[] = [
 ];
 
 export const INDUSTRIES: Industry[] = [
-  { name: 'Plumbing', icon: 'wrench' },
-  { name: 'HVAC', icon: 'thermometer' },
-  { name: 'Electrical', icon: 'zap' },
-  { name: 'Roofing', icon: 'shield' },
-  { name: 'Landscaping', icon: 'tree' },
+  { name: 'Home Services & Trades', icon: 'wrench' },
+  { name: 'Salons & Barbers', icon: 'scissors' },
+  { name: 'Auto Repair', icon: 'car' },
+  { name: 'Dental & Med Spa', icon: 'heart-pulse' },
+  { name: 'Fitness & Wellness', icon: 'dumbbell' },
   { name: 'Cleaning', icon: 'sparkles' },
-  { name: 'Pest Control', icon: 'alert-circle' },
+  { name: 'Landscaping', icon: 'tree' },
   { name: 'And More', icon: 'more-horizontal' },
 ];
 
 export const VALUE_PROPOSITIONS: ValueProposition[] = [
   {
-    icon: 'clock',
-    title: 'Capture the Moment',
-    description: 'Request feedback while the experience is still fresh.',
-  },
-  {
     icon: 'star',
     title: 'More 5-Star Reviews',
     description: 'One tap sends your Google link. Customers review you in seconds.',
+  },
+  {
+    icon: 'trending-up',
+    title: 'Better Ratings',
+    description: 'Hear from unhappy customers first, so you can make it right.',
   },
   {
     icon: 'shield',
@@ -179,9 +179,9 @@ export const VALUE_PROPOSITIONS: ValueProposition[] = [
     description: 'AI detects policy violations and helps you get unfair reviews removed. Try it free for 7 days; included with Growth and Pro.',
   },
   {
-    icon: 'trending-up',
-    title: 'Grow Your Business',
-    description: 'More reviews, higher ratings, more calls.',
+    icon: 'users',
+    title: 'Customers in Your Pocket',
+    description: 'Every customer you text is saved with their rating, job notes and history.',
   },
 ];
 

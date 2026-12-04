@@ -45,7 +45,7 @@ export function createMetadata({
 
 export const homeMetadata = createMetadata({
   title: 'Nudgli - More 5-Star Reviews with One Tap',
-  description: 'Nudgli turns happy customers into Google reviews and unhappy customers into conversations. Built for local service businesses. No CRM required.',
+  description: 'Nudgli turns happy customers into Google reviews and unhappy customers into conversations. Your customer list builds itself as you work. Built for service businesses.',
   path: '',
 });
 
