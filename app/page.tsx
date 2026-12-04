@@ -8,6 +8,7 @@ import { Pricing } from '@/components/sections/Pricing';
 import { BottomCta } from '@/components/sections/BottomCta';
 import { WhatToExpect } from '@/components/sections/WhatToExpect';
 import { Faq } from '@/components/sections/Faq';
+import { FounderNote } from '@/components/sections/FounderNote';
 export default function HomePage() {
   return (
     <>
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Comparison />
       <Pricing />
       <Faq />
+      <FounderNote />
       <BottomCta />
     </>
   );
