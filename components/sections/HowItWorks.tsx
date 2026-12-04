@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Icon } from "@/components/ui/Icon";
+import { AutoPlayVideo } from "@/components/ui/AutoPlayVideo";
 
 // Comic-style How It Works. Demo data only; message text mirrors what the app actually sends.
 
@@ -149,6 +150,34 @@ export function HowItWorks() {
           <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">
             One tap after each job. Nudgli handles the rest.
           </p>
+        </div>
+      </AnimateOnScroll>
+
+      {/* 25-second brand video */}
+      <AnimateOnScroll animation="fade-slide-up">
+        <div className="max-w-5xl mx-auto mb-16 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center">
+          <div className="relative mx-auto w-[260px] sm:w-[300px]">
+            <Burst text="PLAY!" className="-top-8 -right-6" />
+            <div className="rounded-[2.5rem] border-[6px] border-navy bg-navy overflow-hidden shadow-[8px_8px_0_0_#0B1D3A]">
+              <AutoPlayVideo
+                src="/videos/nudgli-25s.mp4"
+                poster="/videos/nudgli-25s-poster.jpg"
+                label="25-second video showing how Nudgli texts a customer after a job, sends a Google review link to happy customers, routes unhappy feedback to the owner, and flags reviews that may break Google's rules"
+                className="block w-full aspect-[9/16] object-cover"
+              />
+            </div>
+          </div>
+          <div className="text-center md:text-left">
+            <span className="inline-block bg-amber-300 border-[2.5px] border-navy rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-navy shadow-[3px_3px_0_0_#0B1D3A] -rotate-2">
+              Watch
+            </span>
+            <h3 className="mt-4 text-3xl md:text-4xl font-black text-navy leading-tight">
+              See it in 25 seconds.
+            </h3>
+            <p className="mt-4 text-lg text-gray-600 leading-relaxed max-w-md mx-auto md:mx-0">
+              From a finished job to a 5-star Google review, plus what happens when a customer isn&apos;t happy. Then scroll down for each step.
+            </p>
+          </div>
         </div>
       </AnimateOnScroll>
 
