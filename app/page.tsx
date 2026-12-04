@@ -13,12 +13,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <HowItWorks />
-      <WhatToExpect />
-      <Features />
-      <ReviewShield />
       <SocialProof />
       <Comparison />
+      <HowItWorks />
+      <Features />
+      <ReviewShield />
+      <WhatToExpect />
       <Pricing />
       <Faq />
       <FounderNote />
