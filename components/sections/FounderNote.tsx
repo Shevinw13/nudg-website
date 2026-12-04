@@ -32,7 +32,7 @@ export function FounderNote() {
             <p className="font-semibold text-navy">
               Because the people who spend their days taking care of everyone else deserve tools that help take care of their business, too.
             </p>
-            <p className="pt-2 text-sm text-navy/60">— Founder, Nudgli</p>
+            <p className="pt-2 text-base font-semibold text-navy">— Shevin, Founder of Nudgli</p>
           </div>
 
           <div className="mt-8 text-center">
