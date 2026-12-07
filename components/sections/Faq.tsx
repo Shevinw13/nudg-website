@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "How long until I can start texting?",
-    a: "Usually 1–2 business days after your first payment. Carriers require every business that texts customers to be verified. You fill in your business details once, and we handle the registration and let you know the moment your number is ready.",
+    a: "Usually 2–5 business days after your first payment. Carriers require every business that texts customers to be verified. You fill in your business details once, and we handle the registration and let you know the moment your number is ready.",
   },
   {
     q: "What's included in the free trial?",

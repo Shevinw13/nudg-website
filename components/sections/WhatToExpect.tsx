@@ -15,7 +15,7 @@ const STEPS = [
     description: "Pick the plan that fits your business. Texting starts with your first payment.",
   },
   {
-    title: "Your number is approved in 1–2 business days",
+    title: "Your number is approved in 2–5 business days",
     description: "We register your own local number with the carriers. Fill in your business details once and we handle the rest.",
   },
   {
