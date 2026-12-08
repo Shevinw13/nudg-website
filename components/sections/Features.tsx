@@ -5,44 +5,38 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
-// Each card covers something no other section explains. Sending a request,
-// the Google link step, low-rating follow-up, Direct Google mode and the
-// Customers list are already shown in How It Works, so they don't repeat here.
+// Four highest-value features an owner pays for, each with its own screen.
+// The core loop (send, rate, Google link, unhappy follow-up, Customers list)
+// is told in How It Works and Review Shield has its own section, so neither
+// repeats here.
 const KEY_FEATURES = [
   {
     icon: "qr",
-    title: "In-Person QR Code",
-    description: "Standing with a happy customer? Show your code. They scan it with their camera and land right on your Google review page.",
+    title: "Get Reviews On the Spot",
+    description: "Customer happy in front of you? Show your QR code. They scan it with their camera and land right on your Google review page.",
     screen: "/images/mockups/app-qr-code.png",
     screenAlt: "Nudgli full-screen QR code that opens the business's Google review page",
   },
   {
-    icon: "home",
-    title: "Know What Needs You",
-    description: "Who to call back, which happy customers are still waiting for your Google link, and how your texts are doing. Handle it and it clears.",
-    screen: "/images/mockups/app-home.png",
-    screenAlt: "Nudgli Home with Send Request and Show QR buttons, a Needs you list, and monthly results",
-  },
-  {
-    icon: "reply",
-    title: "Two-Way Texting",
-    description: "Texts come from your own local business number. When a customer replies, even with a photo, it lands in your Inbox so you can call or text back.",
+    icon: "phone",
+    title: "Your Own Local Number",
+    description: "Texts come from a local number registered to your business, so customers trust it and can text you back. Replies and photos land in your Inbox.",
     screen: "/images/mockups/app-inbox.png",
     screenAlt: "Nudgli Inbox showing a customer's text message with call, text and resolve actions",
   },
   {
     icon: "bell",
     title: "Instant Alerts",
-    description: "Get a push notification the moment a customer rates you or texts back, so the Google link goes out while the job is fresh.",
+    description: "Get a notification the moment a customer rates you or texts back, so your Google link goes out while the job is still fresh.",
     screen: "/images/mockups/push-notification.svg",
     screenAlt: "Phone lock screen showing Nudgli notifications for a new 5-star rating and a customer reply",
   },
   {
-    icon: "lock",
-    title: "Built-In Safeguards",
-    description: "Warns before you text the same customer twice, never repeats a Google link, handles STOP replies automatically, and tells you if a text didn't go through.",
-    screen: "/images/mockups/duplicate-protection.svg",
-    screenAlt: "Nudgli warning that this customer was already texted 4 hours ago, with options to cancel or send anyway",
+    icon: "trending-up",
+    title: "See It Working",
+    description: "Home shows who needs a call back, who's waiting for your link, and how many texts, happy customers and Google sends you have this month.",
+    screen: "/images/mockups/app-home.png",
+    screenAlt: "Nudgli Home with a Needs you list and monthly results: texts sent, happy customers, sent to Google",
   },
 ];
 
