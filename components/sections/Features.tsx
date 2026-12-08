@@ -5,10 +5,8 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
-// Four highest-value features an owner pays for, each with its own screen.
-// The core loop (send, rate, Google link, unhappy follow-up, Customers list)
-// is told in How It Works and Review Shield has its own section, so neither
-// repeats here.
+// The six highest-value features an owner pays for, each with its own screen.
+// Review Shield has its own section, so it isn't repeated here.
 const KEY_FEATURES = [
   {
     icon: "qr",
@@ -37,6 +35,20 @@ const KEY_FEATURES = [
     description: "Home shows who needs a call back, who's waiting for your link, and how many texts, happy customers and Google sends you have this month.",
     screen: "/images/mockups/app-home.png",
     screenAlt: "Nudgli Home with a Needs you list and monthly results: texts sent, happy customers, sent to Google",
+  },
+  {
+    icon: "users",
+    title: "Every Customer, Saved",
+    description: "Every customer you text is saved automatically with their rating, feedback, job notes and address. Search anyone in seconds. No data entry.",
+    screen: "/images/mockups/app-history.png",
+    screenAlt: "Nudgli Customers list showing each customer's status, rating, last job and address, with search",
+  },
+  {
+    icon: "zap",
+    title: "Send in Seconds",
+    description: "Pick a customer from your contacts, add a quick job note, and choose: ask for a rating first, or send your Google link right away.",
+    screen: "/images/mockups/app-send-modes.png",
+    screenAlt: "Nudgli send screen with the choice of Collect Feedback or Direct Google Review",
   },
 ];
 
