@@ -5,48 +5,44 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
+// Each card covers something no other section explains. Sending a request,
+// the Google link step, low-rating follow-up, Direct Google mode and the
+// Customers list are already shown in How It Works, so they don't repeat here.
 const KEY_FEATURES = [
   {
-    icon: "tap",
-    title: "One-Tap Requests",
-    description: "Enter a phone number, add a quick job note, tap send. See a live preview of the personalized message before it goes out.",
-    screen: "/images/mockups/app-send-request.png",
-    screenAlt: "Nudgli send review request screen with customer name, phone number, job note, and live message preview",
+    icon: "qr",
+    title: "In-Person QR Code",
+    description: "Standing with a happy customer? Show your code. They scan it with their camera and land right on your Google review page.",
+    screen: "/images/mockups/app-qr-code.png",
+    screenAlt: "Nudgli full-screen QR code that opens the business's Google review page",
   },
   {
-    icon: "inbox",
-    title: "Feedback Inbox",
-    description: "Every customer response in one place. See who's happy, follow up with who's not, and mark issues resolved.",
+    icon: "home",
+    title: "Know What Needs You",
+    description: "Who to call back, which happy customers are still waiting for your Google link, and how your texts are doing. Handle it and it clears.",
+    screen: "/images/mockups/app-home.png",
+    screenAlt: "Nudgli Home with Send Request and Show QR buttons, a Needs you list, and monthly results",
+  },
+  {
+    icon: "reply",
+    title: "Two-Way Texting",
+    description: "Texts come from your own local business number. When a customer replies, even with a photo, it lands in your Inbox so you can call or text back.",
     screen: "/images/mockups/app-inbox.png",
-    screenAlt: "Nudgli inbox showing customer feedback that needs attention with call, text, and resolve actions",
-  },
-  {
-    icon: "chart",
-    title: "Real-Time Dashboard",
-    description: "Track reviews, ratings, response rates, and month-over-month growth at a glance.",
-    screen: "/images/mockups/app-dashboard.png",
-    screenAlt: "Nudgli dashboard showing monthly trends with comparison to previous period",
+    screenAlt: "Nudgli Inbox showing a customer's text message with call, text and resolve actions",
   },
   {
     icon: "bell",
-    title: "Instant Notifications",
-    description: "Get a push alert within 60 seconds of new feedback, positive or negative.",
+    title: "Instant Alerts",
+    description: "Get a push notification the moment a customer rates you or texts back, so the Google link goes out while the job is fresh.",
     screen: "/images/mockups/push-notification.svg",
-    screenAlt: "Phone lock screen showing Nudgli push notifications for a new 5-star review and a needs-attention alert",
+    screenAlt: "Phone lock screen showing Nudgli notifications for a new 5-star rating and a customer reply",
   },
   {
-    icon: "inbox",
-    title: "Your Customers, Remembered",
-    description: "Every customer you text builds a record automatically — ratings, feedback, job notes, addresses and history. No setup, no data entry. It just builds itself as you work.",
-    screen: "/images/mockups/app-history.png",
-    screenAlt: "Nudgli Customers list showing each customer with last serviced date, job and rating, with search and sort",
-  },
-  {
-    icon: "star",
-    title: "Two Send Modes",
-    description: "Feedback Flow asks customers to rate their experience 1-5 — you get notified and can follow up with your Google link. Direct Google sends your review link straight away.",
-    screen: "/images/mockups/app-send-modes.png",
-    screenAlt: "Nudgli send request screen showing two send mode options: Feedback Flow and Direct Google Link",
+    icon: "lock",
+    title: "Built-In Safeguards",
+    description: "Warns before you text the same customer twice, never repeats a Google link, handles STOP replies automatically, and tells you if a text didn't go through.",
+    screen: "/images/mockups/duplicate-protection.svg",
+    screenAlt: "Nudgli warning that this customer was already texted 4 hours ago, with options to cancel or send anyway",
   },
 ];
 
@@ -89,6 +85,8 @@ export function Features() {
               onClick={() => setActiveIndex(index)}
               onMouseEnter={() => setActiveIndex(index)}
               className={`text-left rounded-2xl p-5 h-full flex flex-col transition-all duration-200 ${
+                index === KEY_FEATURES.length - 1 && KEY_FEATURES.length % 2 === 1 ? "sm:col-span-2" : ""
+              } ${
                 index === activeIndex
                   ? "bg-mint ring-2 ring-teal shadow-md"
                   : "bg-gray hover:shadow-sm hover:-translate-y-0.5"

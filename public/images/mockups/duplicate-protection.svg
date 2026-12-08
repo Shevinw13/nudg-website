@@ -31,9 +31,9 @@
   <rect x="16" y="298" width="248" height="44" rx="10" fill="#F2F4F7"/>
   <text x="28" y="325" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0B1D3A">(555) 012-3456</text>
   
-  <text x="20" y="370" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#6B7280">SERVICE TYPE (OPTIONAL)</text>
+  <text x="20" y="370" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#6B7280">JOB NOTE (OPTIONAL)</text>
   <rect x="16" y="378" width="248" height="44" rx="10" fill="#F2F4F7"/>
-  <text x="28" y="405" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9CA3AF">e.g. Plumbing repair</text>
+  <text x="28" y="405" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9CA3AF">e.g. Kitchen faucet repair</text>
   
   <!-- Action buttons -->
   <rect x="16" y="450" width="120" height="44" rx="12" fill="#F2F4F7"/>

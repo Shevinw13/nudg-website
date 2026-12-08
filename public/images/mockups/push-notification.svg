@@ -23,12 +23,12 @@
   <text x="64" y="230" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9CA3AF">now</text>
   
   <!-- Notification content -->
-  <text x="24" y="258" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0B1D3A">🎉 New 5-Star Review!</text>
-  <text x="24" y="276" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">Jane Smith rated you 5 stars. A Google</text>
-  <text x="24" y="292" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">Review link was sent automatically.</text>
+  <text x="24" y="258" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0B1D3A">⭐ New 5-Star Rating!</text>
+  <text x="24" y="276" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">Jane Smith rated 5 stars. Send them</text>
+  <text x="24" y="292" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">your Google review link?</text>
   
   <!-- Second notification -->
-  <rect x="12" y="322" width="256" height="100" rx="16" fill="white" fill-opacity="0.9"/>
+  <rect x="12" y="322" width="256" height="114" rx="16" fill="white" fill-opacity="0.9"/>
   
   <!-- App icon -->
   <rect x="24" y="336" width="32" height="32" rx="8" fill="#0CBFA6"/>
@@ -39,9 +39,9 @@
   <text x="64" y="362" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9CA3AF">2m ago</text>
   
   <!-- Content -->
-  <text x="24" y="390" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0B1D3A">⚠️ Needs Attention</text>
-  <text x="24" y="408" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">Mike Johnson rated 2 stars. Feedback</text>
-  <text x="24" y="424" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280" font-style="italic">routed to your inbox.</text>
+  <text x="24" y="390" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0B1D3A">💬 Mike Johnson replied</text>
+  <text x="24" y="408" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">“Can you come back Tuesday? Still a</text>
+  <text x="24" y="424" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6B7280">little drip under the sink.”</text>
   
   <!-- Bottom hint -->
   <rect x="100" y="520" width="80" height="5" rx="2.5" fill="white" opacity="0.4"/>
