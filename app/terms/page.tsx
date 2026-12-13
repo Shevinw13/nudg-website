@@ -9,7 +9,7 @@ export default function TermsPage() {
       <h1 className="text-3xl font-bold text-navy mb-8">Terms of Service</h1>
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-navy [&_h2]:mt-8 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-navy [&_h3]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2">
         <p className="text-sm text-gray-500">
-          Effective Date: November 13, 2026
+          Effective Date: November 13, 2026 · Last updated: December 13, 2026
         </p>
 
         <p>
@@ -50,6 +50,7 @@ export default function TermsPage() {
           <li>Receive private feedback from customers who want to share details about their experience.</li>
           <li>Receive customer replies, photos (MMS), and forwarded inbound calls through your dedicated number.</li>
           <li>Maintain an ongoing record of your customers, including per-customer status, history, and private notes.</li>
+          <li>Import existing customers into your customer list from your phone&apos;s contacts or a spreadsheet file. Importing does not send any message.</li>
           <li>Track review activity, response rates, and business growth through a dashboard.</li>
         </ul>
         <p>
@@ -115,6 +116,7 @@ export default function TermsPage() {
           <li>You retain ownership of the customer data (phone numbers, names) that you input into the Service.</li>
           <li>You grant us a limited license to use this data solely to operate the Service on your behalf (sending messages, displaying responses, generating analytics).</li>
           <li>You represent that you have the right to provide this customer data to us and that doing so does not violate any law or third-party rights.</li>
+          <li><strong>Imported customers:</strong> You may only import people who are your own customers. Importing a customer, from Contacts or a file, is not consent to contact them. You must have each customer&apos;s consent before sending them any message through Nudgli, as described in Sections 6 and 7.</li>
           <li>We will not use your customer data for our own marketing purposes or share it with other Nudgli users.</li>
           <li>Upon account deletion, customer data will be removed within 30 days.</li>
           <li><strong>Customer notes:</strong> Customer notes are for legitimate business record-keeping only. You agree not to store unlawful, discriminatory, or sensitive personal information (such as health, financial, or protected-category data) about your customers, and you are solely responsible for the content and lawful use of any notes you create.</li>
