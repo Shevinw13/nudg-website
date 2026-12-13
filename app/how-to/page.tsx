@@ -15,6 +15,9 @@ export default function HowToPage() {
           Every feature, step by step, in {HOW_TO_VIDEO.length}. Open Nudgli on your phone, follow along, and pause
           anytime. Just need one thing? Pick a topic to jump straight to it.
         </p>
+        <p className="mt-3 text-base text-gray-500">
+          The same video is in the app under Settings → How to use Nudgli.
+        </p>
       </div>
 
       <HowToPlayer />

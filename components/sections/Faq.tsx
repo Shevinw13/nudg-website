@@ -26,6 +26,10 @@ const FAQS = [
     q: "Who am I allowed to text?",
     a: "Only customers you've actually served, who expect to hear from you, such as after a completed job or appointment. Every text includes a way to opt out, and anyone who replies STOP won't be texted again.",
   },
+  {
+    q: "Can I bring in the customers I already have?",
+    a: "Yes. In the Customers tab, tap Import and pick people from your phone's contacts, or choose a spreadsheet (Excel or CSV) from your job software. Importing doesn't send any texts. You ask each customer for a review when you're ready.",
+  },
 ];
 
 export function Faq() {
