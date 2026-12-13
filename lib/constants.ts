@@ -33,6 +33,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Features', href: '#features' },
   { label: 'Review Shield', href: '#review-shield' },
   { label: 'Pricing', href: '#pricing' },
+  { label: 'How-To Video', href: '/how-to' },
 ];
 
 export const STEPS: Step[] = [

@@ -4,6 +4,7 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Icon } from "@/components/ui/Icon";
 import { AutoPlayVideo } from "@/components/ui/AutoPlayVideo";
+import { HOW_TO_VIDEO } from "@/lib/howto";
 
 // Comic-style How It Works. Demo data only; message text mirrors what the app actually sends.
 
@@ -177,6 +178,13 @@ export function HowItWorks() {
             <p className="mt-4 text-lg text-gray-600 leading-relaxed max-w-md mx-auto md:mx-0">
               From a finished job to a 5-star Google review, plus what happens when a customer isn&apos;t happy. Then scroll down for each step.
             </p>
+            <a
+              href="/how-to"
+              className="mt-6 inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border-[2.5px] border-navy bg-white text-navy font-bold shadow-[3px_3px_0_0_#0B1D3A] hover:-translate-y-0.5 transition-transform"
+            >
+              Watch the full step-by-step guide ({HOW_TO_VIDEO.length})
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
       </AnimateOnScroll>
@@ -312,83 +320,6 @@ export function HowItWorks() {
         </div>
       </AnimateOnScroll>
 
-      {/* Customers + Review Shield */}
-      <div className="max-w-6xl mx-auto mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8">
-        <AnimateOnScroll animation="fade-slide-up" className="h-full">
-          <div className={`${PANEL} h-full p-5 md:p-6 flex flex-col`}>
-            <Burst text="SAVED!" color="#5EEAD4" className="-top-8 -right-2 md:-right-5" />
-            <span className="self-start bg-mint border-[2.5px] border-navy rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-navy shadow-[3px_3px_0_0_#0B1D3A] -rotate-2">
-              Customers
-            </span>
-            <h3 className="mt-4 text-2xl font-black text-navy leading-tight">Every customer, in your pocket.</h3>
-            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-              Every customer you text is saved automatically. Name, number, address, job notes, ratings and history, all searchable. No spreadsheets, no data entry.
-            </p>
-
-            <div className="mt-5 rounded-xl border-[2.5px] border-navy p-4 space-y-3 flex-1" style={HALFTONE}>
-              <div className="bg-white rounded-lg border-2 border-navy px-3 py-2 text-xs text-gray-400">🔍 Search customers</div>
-              <div className="bg-white rounded-xl border-2 border-navy p-4 shadow-[3px_3px_0_0_#0B1D3A]">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-black text-navy">Jane Smith</p>
-                    <p className="text-xs text-gray-500">(555) 123-4567</p>
-                  </div>
-                  <span className="text-amber-400 text-sm">★★★★★</span>
-                </div>
-                <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
-                  <dt className="font-bold text-navy">Address</dt>
-                  <dd className="text-gray-600">123 Main St, Springfield</dd>
-                  <dt className="font-bold text-navy">Job</dt>
-                  <dd className="text-gray-600">Replaced water heater</dd>
-                  <dt className="font-bold text-navy">Notes</dt>
-                  <dd className="text-gray-600">Side gate code 1234. Has a friendly dog.</dd>
-                  <dt className="font-bold text-navy">Last serviced</dt>
-                  <dd className="text-gray-600">May 7</dd>
-                </dl>
-              </div>
-              <div className="bg-white rounded-lg border-2 border-navy px-3 py-2 flex items-center justify-between text-xs">
-                <span className="font-bold text-navy">Mike Johnson</span>
-                <span className="text-gray-500">Drain cleaning · Apr 22</span>
-              </div>
-            </div>
-          </div>
-        </AnimateOnScroll>
-
-        <AnimateOnScroll animation="fade-slide-up" delay={100} className="h-full">
-          <div className={`${PANEL} h-full p-5 md:p-6 flex flex-col`}>
-            <Burst text="SHIELD UP!" color="#FCA5A5" className="-top-8 -right-2 md:-right-5" />
-            <span className="self-start bg-amber-300 border-[2.5px] border-navy rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-navy shadow-[3px_3px_0_0_#0B1D3A] rotate-1">
-              Review Shield
-            </span>
-            <h3 className="mt-4 text-2xl font-black text-navy leading-tight">Fight back against unfair reviews.</h3>
-            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-              Review Shield checks your Google reviews every day, flags ones that may break Google&apos;s rules, and walks you through reporting them. For fair criticism, it drafts a professional reply. Try it free for 7 days.
-            </p>
-
-            <div className="mt-5 rounded-xl border-[2.5px] border-navy p-4 space-y-3 flex-1" style={HALFTONE}>
-              <div className="bg-white rounded-xl border-2 border-red-400 p-4 shadow-[3px_3px_0_0_#0B1D3A]">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-black text-navy">Alex P.</p>
-                  <span className="text-amber-400 text-sm">★<span style={{ color: "#D1D5DB" }}>★★★★</span></span>
-                </div>
-                <p className="mt-1 text-xs text-gray-600 italic">&ldquo;Never actually hired them, but a friend said they&apos;re overpriced.&rdquo;</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-red-50 border-2 border-red-400 text-red-600 text-[10px] font-bold px-2.5 py-0.5">May break Google&apos;s rules</span>
-                  <span className="rounded-full bg-white border-2 border-navy text-navy text-[10px] font-bold px-2.5 py-0.5">Not a real experience</span>
-                </div>
-              </div>
-              <div className="bg-white rounded-xl border-2 border-navy p-4">
-                <p className="text-xs font-black text-navy">How to report it</p>
-                <ol className="mt-2 space-y-1 text-xs text-gray-600 list-decimal list-inside">
-                  <li>Open the review on Google</li>
-                  <li>Tap &ldquo;Report review&rdquo;</li>
-                  <li>Choose the reason Nudgli suggests</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </AnimateOnScroll>
-      </div>
     </SectionWrapper>
   );
 }

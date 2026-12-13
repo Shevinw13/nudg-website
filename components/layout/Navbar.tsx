@@ -21,7 +21,7 @@ export function Navbar() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={link.href.startsWith('#') ? `/${link.href}` : link.href}
               className="inline-flex items-center min-h-[44px] text-sm font-medium text-gray-700 hover:text-teal transition-colors"
             >
               {link.label}
@@ -62,7 +62,7 @@ export function Navbar() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith('#') ? `/${link.href}` : link.href}
                 className="block py-3 px-3 text-base font-medium text-gray-700 hover:text-teal hover:bg-mint rounded-lg transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >

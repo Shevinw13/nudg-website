@@ -49,6 +49,12 @@ export const homeMetadata = createMetadata({
   path: '',
 });
 
+export const howToMetadata = createMetadata({
+  title: 'How to Use Nudgli - Step-by-Step Video Guide',
+  description: 'A step-by-step video showing every Nudgli feature: setup, sending review requests, the inbox, customers, QR code, Review Shield and tips for getting more Google reviews.',
+  path: '/how-to',
+});
+
 export const privacyMetadata = createMetadata({
   title: 'Privacy Policy - Nudgli',
   description: 'Learn how Nudgli protects your data and respects your privacy. Read our privacy policy for details on data collection and usage.',

@@ -3,7 +3,6 @@ import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
 import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { VALUE_PROPOSITIONS } from "@/lib/constants";
 
 export function Hero() {
   return (
@@ -36,28 +35,6 @@ export function Hero() {
                 <Icon name="trending-up" size={16} className="text-teal" ariaHidden />
                 <span className="text-sm font-medium text-navy">85% average response rate via text</span>
               </div>
-            </div>
-          </AnimateOnScroll>
-
-          {/* Value Propositions — 2×2 grid on mobile, row on larger screens */}
-          <AnimateOnScroll animation="fade-slide-up" delay={200}>
-            <div className="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
-              {VALUE_PROPOSITIONS.map((prop) => (
-                <div key={prop.title} className="flex flex-col items-center text-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-mint flex items-center justify-center">
-                    <Icon
-                      name={prop.icon}
-                      size={20}
-                      className="text-teal"
-                      ariaHidden
-                    />
-                  </div>
-                  <span className="font-semibold text-sm text-navy min-h-[2.5rem] flex items-center">
-                    {prop.title}
-                  </span>
-                  <p className="text-xs text-gray-500 leading-relaxed">{prop.description}</p>
-                </div>
-              ))}
             </div>
           </AnimateOnScroll>
 

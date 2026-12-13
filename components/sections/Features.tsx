@@ -57,19 +57,7 @@ export function Features() {
   const activeFeature = KEY_FEATURES[activeIndex];
 
   return (
-    <SectionWrapper id="features" background="white" sectionClassName="!pt-4 lg:!pt-8">
-      {/* "No complexity" callout */}
-      <AnimateOnScroll animation="fade-slide-up">
-        <div className="bg-mint rounded-2xl p-6 md:p-8 text-center max-w-3xl mx-auto mb-10">
-          <p className="text-xl md:text-2xl font-bold text-navy">
-            Not just a review tool. Your ongoing feedback engine.
-          </p>
-          <p className="mt-2 text-sm text-gray-500">
-            Collect real feedback after every job. Send your Google link when you&apos;re ready. Nudgli grows with your business.
-          </p>
-        </div>
-      </AnimateOnScroll>
-
+    <SectionWrapper id="features" background="white">
       <div className="text-center mb-10">
         <AnimateOnScroll animation="fade-slide-up">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy">
