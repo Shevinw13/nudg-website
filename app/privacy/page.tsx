@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-bold text-navy mb-8">Privacy Policy</h1>
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-navy [&_h2]:mt-8 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-navy [&_h3]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2">
         <p className="text-sm text-gray-500">
-          Effective Date: July 4, 2026
+          Effective Date: July 4, 2026 · Last updated: December 13, 2026
         </p>
 
         <p>
@@ -30,6 +30,7 @@ export default function PrivacyPage() {
           <li><strong>Account information:</strong> Name, email address, phone number, business name, and Google Business Profile link when you register.</li>
           <li><strong>Business details:</strong> Business phone number (mobile), street address, city, state, zip code, and website (optional) collected during onboarding for SMS registration purposes.</li>
           <li><strong>Customer data:</strong> Phone numbers and optional names of your customers that you enter to send review requests.</li>
+          <li><strong>Imported customer lists:</strong> Business owners may add existing customers to their customer list in bulk, either by selecting people from their phone&apos;s contacts or by choosing a spreadsheet file (such as Excel or CSV). From Contacts, only the contacts the owner selects are uploaded, and only each contact&apos;s name and one phone number; the rest of the address book never leaves the device. From a spreadsheet, the file is read on the device and is not uploaded or stored; only the name, phone number, address, and last service date columns are sent to us. Imported names, phone numbers, and addresses are encrypted at rest and are visible only to the business that imported them. Importing does not send any text message. Nudgli only messages an imported customer when the business owner chooses to send that customer a review request.</li>
           <li><strong>Customer-submitted media:</strong> Customers may send photos or other media (MMS) to the business&apos;s dedicated number. This media is received through our SMS provider (Twilio), stored, and displayed to the business alongside that customer&apos;s feedback. Businesses are responsible for not soliciting or storing sensitive images, and this media is treated the same as other customer content described in this policy.</li>
           <li><strong>Customer notes:</strong> Business owners may store private notes about their own customers (e.g., service preferences or access instructions). These notes are encrypted at rest, visible only to the business that created them, and are never sold or shared with third parties. Nudgli does not use note content for any purpose other than displaying it back to the business that wrote it.</li>
           <li><strong>Customer records:</strong> For each customer a business contacts through Nudgli, we retain a record of interactions (request dates, ratings, feedback) so the business can see their relationship history.</li>
@@ -42,6 +43,7 @@ export default function PrivacyPage() {
           <li><strong>Device information:</strong> Device type, operating system version, unique device identifiers.</li>
           <li><strong>Usage data:</strong> Features used, number of review requests sent, response rates, and in-app actions.</li>
           <li><strong>Log data:</strong> IP address, access times, pages viewed on our website, and referring URLs.</li>
+          <li><strong>Device permissions:</strong> If you choose to import customers from Contacts, the app asks for access to your contacts. This permission is optional, you can choose which contacts to share (on iOS 18 and later), and you can turn it off at any time in your device settings. Contact information is used only to let you pick customers and is never used for advertising or sold.</li>
           <li><strong>Notification preferences:</strong> Your push notification settings (SMS feedback, negative reviews, Shield alerts) are stored locally on your device and are not transmitted to our servers.</li>
           <li><strong>Cookies and similar technologies:</strong> We use cookies on our website for analytics and functionality. You can manage cookie preferences through your browser settings.</li>
         </ul>
@@ -60,6 +62,7 @@ export default function PrivacyPage() {
         <ul>
           <li>To provide, operate, and maintain the Service.</li>
           <li>To send SMS review requests to your customers on your behalf.</li>
+          <li>To store and display your customer list, including customers you import, so you can decide when to ask each one for a review.</li>
           <li>To route customer responses based on their ratings.</li>
           <li>To display analytics and review data on your dashboard.</li>
           <li>To send you push notifications about new feedback and account activity.</li>
@@ -100,7 +103,8 @@ export default function PrivacyPage() {
         <h2>5. Data Retention</h2>
         <ul>
           <li><strong>Account data:</strong> Retained for as long as your account is active. Upon account deletion, we remove your personal information within 30 days.</li>
-          <li><strong>Customer phone numbers:</strong> Retained only for the duration needed to process the review request and any follow-up. Active SMS conversation data expires after 72 hours of inactivity.</li>
+          <li><strong>Customer phone numbers:</strong> Kept as part of your customer records (below) so you can see each customer&apos;s history. Active SMS conversation data expires after 72 hours of inactivity.</li>
+          <li><strong>Imported customers:</strong> Retained for as long as your account is active, or until you remove them. You can remove an imported customer at any time within the app, and all imported customers are deleted when you delete your account.</li>
           <li><strong>Customer records and notes:</strong> Retained for as long as your account is active so you can view your relationship history with each customer. You can delete a customer&apos;s record and notes at any time within the app.</li>
           <li><strong>Customer-submitted media (MMS):</strong> Photos and other media sent by customers are retained as part of that customer&apos;s feedback record for as long as your account is active, and are deleted when you delete the associated customer record or your account.</li>
           <li><strong>SMS logs:</strong> Retained for up to 12 months for analytics and dispute resolution, then automatically deleted.</li>
@@ -141,7 +145,8 @@ export default function PrivacyPage() {
           By using Nudgli, you represent and warrant that:
         </p>
         <ul>
-          <li>You have obtained prior express consent from each customer before sending them an SMS through Nudgli.</li>
+          <li>You have obtained prior express consent from each customer before sending them an SMS through Nudgli. Importing a customer into Nudgli is not consent to receive texts; you must have that consent before sending each customer a review request.</li>
+          <li>You have the right to upload any customer information you import (from Contacts or a file), and you only import people who are your customers.</li>
           <li>You comply with the Telephone Consumer Protection Act (TCPA) and all applicable federal, state, and local laws regarding SMS communications.</li>
           <li>You will honor opt-out requests. Nudgli automatically processes &quot;STOP&quot; replies and will not send further messages to numbers that have opted out.</li>
         </ul>
