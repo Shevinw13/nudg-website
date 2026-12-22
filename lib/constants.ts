@@ -30,8 +30,8 @@ export const BRAND = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Features', href: '#features' },
   { label: 'Review Shield', href: '#review-shield' },
+  { label: 'Customers', href: '#customers' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'How-To Video', href: '/how-to' },
 ];
@@ -126,40 +126,38 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'starter',
     name: 'Starter',
     price: '$19.99/mo',
-    smsQuota: '50 SMS/month',
+    smsQuota: '50 review requests/month',
     description: 'Solo operators just getting started',
     highlighted: false,
-    features: ['Feedback Flow & Direct Google modes', 'Feedback inbox', 'Real-time dashboard', 'Push notifications', 'Review Shield not included'],
+    features: ['Two ways to send: ask for a rating first, or send your Google link', 'Feedback inbox', 'Dashboard with your results', 'Push alerts', 'Review Shield not included'],
   },
   {
     id: 'growth',
     name: 'Growth',
     price: '$39.99/mo',
-    smsQuota: '200 SMS/month',
+    smsQuota: '200 review requests/month',
     description: 'Growing businesses with steady clients',
     highlighted: true,
     badge: 'Most Popular',
-    features: ['Everything in Starter', 'Review Shield (AI monitoring)', 'Includes 7-day Review Shield free trial for new accounts', 'Violation detection & reporting', 'AI response suggestions', 'Manual review analysis'],
+    features: ['Everything in Starter', 'Review Shield: daily checks of your Google reviews', 'Help reporting rule-breaking reviews to Google', 'Reply drafts for negative reviews', 'Includes 7-day Review Shield free trial for new accounts'],
   },
   {
     id: 'pro',
     name: 'Pro',
     price: '$69.99/mo',
-    smsQuota: '500 SMS/month',
+    smsQuota: '500 review requests/month',
     description: 'High-volume service businesses',
     highlighted: false,
-    features: ['Everything in Growth', 'Priority support', 'Higher SMS volume'],
+    features: ['Everything in Growth', 'Priority support', 'More review requests every month'],
   },
 ];
 
 export const INDUSTRIES: Industry[] = [
-  { name: 'Home Services & Trades', icon: 'wrench' },
+  { name: 'Home Services & Trades', icon: 'wrench', detail: 'Plumbing, HVAC, roofing, cleaning, landscaping' },
   { name: 'Salons & Barbers', icon: 'scissors' },
   { name: 'Auto Repair', icon: 'car' },
-  { name: 'Dental & Med Spa', icon: 'heart-pulse' },
-  { name: 'Fitness & Wellness', icon: 'dumbbell' },
-  { name: 'Cleaning', icon: 'sparkles' },
-  { name: 'Landscaping', icon: 'tree' },
+  { name: 'Dental', icon: 'heart-pulse' },
+  { name: 'Spa, Fitness & Wellness', icon: 'dumbbell' },
   { name: 'And More', icon: 'more-horizontal' },
 ];
 

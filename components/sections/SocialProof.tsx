@@ -17,16 +17,16 @@ export function SocialProof() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="bg-white rounded-2xl p-6 text-center shadow-sm border border-lightGray">
-              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">5–9%</p>
-              <p className="text-sm text-gray-600">revenue increase per 1-star rating improvement</p>
+              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">Up to 9%</p>
+              <p className="text-sm text-gray-600">more sales for every extra star on your rating</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-sm border border-lightGray">
-              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">3×</p>
-              <p className="text-sm text-gray-600">more reviews when businesses respond to feedback</p>
+              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">12%</p>
+              <p className="text-sm text-gray-600">more reviews when a business starts replying to them</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-sm border border-lightGray">
-              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">#1</p>
-              <p className="text-sm text-gray-600">trust signal for consumers choosing local businesses</p>
+              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">97%</p>
+              <p className="text-sm text-gray-600">of people read reviews before choosing a local business</p>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ export function SocialProof() {
             Built for businesses that run on reputation.
           </h2>
           <p className="text-gray-500 mb-10 text-sm">Especially service pros, but any business that depends on reviews.</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
             {INDUSTRIES.map((industry) => (
               <div
                 key={industry.name}
@@ -56,6 +56,11 @@ export function SocialProof() {
                 <span className="text-sm font-medium text-navy">
                   {industry.name}
                 </span>
+                {industry.detail && (
+                  <span className="text-xs text-gray-500 -mt-1 max-w-[12rem]">
+                    {industry.detail}
+                  </span>
+                )}
               </div>
             ))}
           </div>

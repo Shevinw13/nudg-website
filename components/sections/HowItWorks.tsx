@@ -141,7 +141,7 @@ const PHONE_STEPS: { title: string; description: string; burst: string; burstCol
 ];
 
 const STORY_VIDEO_LABEL =
-  "50-second video: a plumber loses calls to a competitor with more reviews. With Nudgli he texts each customer after the job, happy customers get his Google review link, an unhappy customer reaches him first, Review Shield helps get an unfair review removed by Google, and his rating climbs until customers call him.";
+  "50-second video: a plumber loses calls to a competitor with more reviews. With Nudgli he texts each customer after the job and sends his Google review link with one tap. If a customer is unhappy, he hears about it right away. Review Shield helps him report an unfair review to Google, and his rating climbs until customers call him.";
 
 export function HowItWorks() {
   return (
@@ -270,66 +270,6 @@ export function HowItWorks() {
           ))}
         </div>
       </div>
-
-      {/* The Nudgli Difference: the owner decides who gets the Google link */}
-      <AnimateOnScroll animation="fade-slide-up">
-        <div className="text-center mt-20 mb-12">
-          <p className="text-sm font-black uppercase tracking-wider text-teal">The Nudgli Difference</p>
-          <h3 className="mt-2 text-3xl md:text-4xl lg:text-5xl font-bold text-navy">
-            You decide who gets your Google link.
-          </h3>
-          <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
-            Every rating comes to you first. See how each customer feels, then choose the next move with one tap.
-          </p>
-        </div>
-      </AnimateOnScroll>
-
-      <AnimateOnScroll animation="fade-slide-up" delay={100}>
-        <div className={`${PANEL} max-w-6xl mx-auto p-5 md:p-8`}>
-          <Burst text="YOUR CALL!" className="-top-9 -right-2 md:-right-6 !w-24 !h-24" />
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <span className="bg-white border-[2.5px] border-navy rounded-full px-4 py-1.5 text-sm font-black text-navy shadow-[3px_3px_0_0_#0B1D3A]">
-              A rating comes in…
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl border-[2.5px] border-navy bg-mint p-5 flex flex-col">
-              <p className="text-amber-400 text-xl tracking-wider">★★★★★</p>
-              <h4 className="mt-2 text-lg font-black text-navy leading-tight">Loved it? Send your Google link.</h4>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
-                Tap once and your Google review link goes out while the job is still fresh. Happy customers turn into 5-star reviews.
-              </p>
-              <div className="mt-4 rounded-lg bg-teal border-2 border-navy text-white text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0B1D3A]">
-                Send Google Link
-              </div>
-            </div>
-
-            <div className="rounded-xl border-[2.5px] border-navy bg-amber-50 p-5 flex flex-col">
-              <p className="text-amber-400 text-xl tracking-wider">★★<span style={{ color: "#D1D5DB" }}>★★★</span></p>
-              <h4 className="mt-2 text-lg font-black text-navy leading-tight">Not happy? Make it right, fast.</h4>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
-                Their feedback lands in your inbox, not on the internet. Call or text them back, fix the problem, and win them back while it&apos;s still a private conversation.
-              </p>
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <div className="rounded-lg bg-white border-2 border-navy text-navy text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0B1D3A]">Call</div>
-                <div className="rounded-lg bg-white border-2 border-navy text-navy text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0B1D3A]">Mark Resolved</div>
-              </div>
-            </div>
-
-            <div className="rounded-xl border-[2.5px] border-navy bg-white p-5 flex flex-col" style={HALFTONE}>
-              <p className="text-xl">⚡</p>
-              <h4 className="mt-2 text-lg font-black text-navy leading-tight">Know it went great? Skip the rating.</h4>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
-                Customer told you they loved it on the spot? Use Direct Google mode to send your review link right away.
-              </p>
-              <div className="mt-4 rounded-lg bg-navy border-2 border-navy text-white text-xs font-bold text-center py-2 shadow-[2px_2px_0_0_#0CBFA6]">
-                Direct Google Link
-              </div>
-            </div>
-          </div>
-        </div>
-      </AnimateOnScroll>
 
     </SectionWrapper>
   );

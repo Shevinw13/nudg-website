@@ -8,7 +8,7 @@ const STEPS = [
   },
   {
     title: "Explore Review Shield free for 7 days",
-    description: "See your Google rating and any negative reviews that may break Google's rules, right away. We walk you through reporting eligible ones to Google for removal.",
+    description: "See your Google rating and any bad reviews that may break Google's rules. We show you how to report them to Google.",
   },
   {
     title: "Choose a plan",
@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "Your number is approved in 2–5 business days",
-    description: "We register your own local number with the carriers. Fill in your business details once and we handle the rest.",
+    description: "We sign your business up with the phone carriers so your texts get delivered. You fill in your details once.",
   },
   {
     title: "Start texting",

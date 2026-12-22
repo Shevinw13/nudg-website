@@ -18,21 +18,21 @@ const KEY_FEATURES = [
   {
     icon: "phone",
     title: "Your Own Local Number",
-    description: "Texts come from a local number registered to your business, so customers trust it and can text you back. Replies and photos land in your Inbox.",
+    description: "Texts come from a local number just for your business. Customers can text back, and their replies and photos land in your Inbox.",
     screen: "/images/mockups/app-inbox.png",
     screenAlt: "Nudgli Inbox showing a customer's text message with call, text and resolve actions",
   },
   {
     icon: "bell",
     title: "Instant Alerts",
-    description: "Get a notification the moment a customer rates you or texts back, so your Google link goes out while the job is still fresh.",
+    description: "Get a notification the moment a customer rates you or texts back, so you can send your Google link while the job is still fresh.",
     screen: "/images/mockups/push-notification.svg",
     screenAlt: "Phone lock screen showing Nudgli notifications for a new 5-star rating and a customer reply",
   },
   {
     icon: "trending-up",
     title: "See It Working",
-    description: "Home shows who needs a call back, who's waiting for your link, and how many texts, happy customers and Google sends you have this month.",
+    description: "Your Home screen shows who needs a call back, who's waiting for your Google link, and your totals for the month.",
     screen: "/images/mockups/app-home.png",
     screenAlt: "Nudgli Home with a Needs you list and monthly results: texts sent, happy customers, sent to Google",
   },
@@ -46,7 +46,7 @@ const KEY_FEATURES = [
   {
     icon: "zap",
     title: "Send in Seconds",
-    description: "Pick a customer from your contacts, add a quick job note, and choose: ask for a rating first, or send your Google link right away.",
+    description: "Pick a customer, add a quick job note, then choose: ask for a rating first, or send your Google link right away.",
     screen: "/images/mockups/app-send-modes.png",
     screenAlt: "Nudgli send screen with the choice of Collect Feedback or Direct Google Review",
   },
@@ -64,7 +64,7 @@ export function Features() {
             Everything You Need
           </h2>
           <p className="mt-3 text-lg text-gray-500 max-w-xl mx-auto">
-            Completely mobile. Your customer list builds itself. No integrations. No complicated setup. If you can send a text, you can use Nudgli.
+            Runs from your phone. Your customer list builds itself. Nothing to connect, nothing complicated. If you can send a text, you can use Nudgli.
           </p>
         </AnimateOnScroll>
       </div>

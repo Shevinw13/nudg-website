@@ -36,6 +36,7 @@ export interface Testimonial {
 export interface Industry {
   name: string;
   icon: string;
+  detail?: string;
 }
 
 export interface ValueProposition {

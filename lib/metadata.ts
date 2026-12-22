@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-const BASE_URL = 'https://nudgli.app';
+const BASE_URL = 'https://www.nudgli.app';
 
 export function createMetadata({
   title,
@@ -26,7 +26,7 @@ export function createMetadata({
       siteName: 'Nudgli',
       images: [
         {
-          url: `${BASE_URL}/images/og-image.svg`,
+          url: `${BASE_URL}/images/og-image.png`,
           width: 1200,
           height: 630,
           alt: 'Nudgli - More 5-star reviews with one tap',
@@ -38,14 +38,14 @@ export function createMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [`${BASE_URL}/images/og-image.svg`],
+      images: [`${BASE_URL}/images/og-image.png`],
     },
   };
 }
 
 export const homeMetadata = createMetadata({
-  title: 'Nudgli - More 5-Star Reviews with One Tap',
-  description: 'Nudgli turns happy customers into Google reviews and unhappy customers into conversations. Your customer list builds itself as you work. Built for service businesses.',
+  title: 'Get More Google Reviews by Text | Nudgli',
+  description: 'Get more Google reviews with one text, keep every customer in one simple list, and get help with unfair reviews. Built for service businesses.',
   path: '',
 });
 

@@ -76,9 +76,9 @@ export function Pricing() {
       </AnimateOnScroll>
 
       <div className="text-center text-sm text-gray-500 mt-10 space-y-1">
-        <p>Try Review Shield free for 7 days, included with Growth and Pro · Every paid plan has a 7-day free trial · SMS activates after your first payment</p>
-        <p>Reached your monthly SMS limit? Upgrade anytime — your plan resets at the start of each billing cycle.</p>
-        <p>Cancel anytime · Subscriptions managed through the Apple App Store</p>
+        <p>Every paid plan has a 7-day free trial. Review Shield is included with Growth and Pro. Texting starts after your first payment.</p>
+        <p>Hit your monthly limit? You can upgrade anytime. Your limit resets each billing month.</p>
+        <p>Cancel anytime. Subscriptions are managed through the Apple App Store.</p>
       </div>
     </SectionWrapper>
   );

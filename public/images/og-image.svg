@@ -23,14 +23,14 @@
   <text x="80" y="385" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#0CBFA6">They just need a nudge.</text>
   
   <!-- Subtitle -->
-  <text x="80" y="450" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="white" opacity="0.7">More 5-star Google reviews. Fewer public complaints.</text>
+  <text x="80" y="450" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="white" opacity="0.7">Get more Google reviews with one text.</text>
   <text x="80" y="485" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="white" opacity="0.7">Built for local service businesses.</text>
   
   <!-- URL -->
-  <text x="80" y="560" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#0CBFA6">nudgli.app</text>
+  <text x="80" y="560" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#0CBFA6">www.nudgli.app</text>
   
   <!-- Decorative stars on right side -->
-  <text x="950" y="250" font-family="system-ui" font-size="64" fill="#0CBFA6" opacity="0.8">★★★★★</text>
+  <text x="840" y="250" font-family="system-ui" font-size="64" fill="#0CBFA6" opacity="0.8">★★★★★</text>
   
   <!-- Phone outline hint -->
   <rect x="980" y="300" width="140" height="280" rx="24" stroke="#0CBFA6" stroke-width="2" fill="none" opacity="0.3"/>

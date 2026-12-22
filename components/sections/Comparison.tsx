@@ -2,23 +2,19 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
 const OLD_WAY = [
-  "Awkwardly ask customers in person",
-  "Most people say \"sure\" and never do it",
-  "Negative reviews go straight to Google",
-  "No system — you forget after every job",
-  "Maybe 1–2 reviews per month",
-  "Zero insight into what went wrong",
-  "Costs you thousands in lost customers",
+  "Ask in person, which feels awkward",
+  "Most people say \"sure,\" then never do it",
+  "Unhappy customers go straight to Google, and you never hear why",
+  "Maybe 1–2 reviews a month",
+  "Customers call the competitor with more reviews",
 ];
 
 const NUDGLI_WAY = [
-  "One text in 5 seconds, right after the job",
-  "85% actually respond via text",
-  "Get notified instantly, then send your Google link with one tap",
-  "Automatic — works every single time",
-  "10–20+ new reviews per month",
-  "Real feedback you can act on immediately",
-  "Plans starting at $19.99/mo — 7-day free trial included",
+  "One text, sent right after the job",
+  "Customers reply in seconds, right from their phone",
+  "You see every rating right away, then send your Google link with one tap",
+  "10–20+ new reviews a month",
+  "Plans start at $19.99 a month, with a 7-day free trial",
 ];
 
 export function Comparison() {

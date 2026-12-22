@@ -6,41 +6,40 @@ import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 const SHIELD_FEATURES = [
   {
     icon: "shield",
-    title: "24/7 Monitoring",
-    description: "Scans your Google page automatically throughout the day. New reviews are analyzed instantly — you don't lift a finger.",
+    title: "Checks Every Day",
+    description: "Checks your Google page throughout the day, so you don't have to keep looking.",
   },
   {
     icon: "alert-circle",
-    title: "Policy Violation Detection",
-    description: "AI identifies exactly which Google policy a review violates — fake engagement, spam, harassment, conflict of interest — with evidence and confidence scores.",
+    title: "Spots Rule-Breaking Reviews",
+    description: "Shows which Google rule a review may break, like spam, fake reviews or harassment, and why.",
   },
   {
     icon: "star",
-    title: "Guided Removal",
-    description: "Step-by-step instructions to report violating reviews to Google. We tell you what to flag and why it qualifies for removal.",
+    title: "Help Reporting It",
+    description: "Step-by-step help to report the review to Google, including what to flag and why it may qualify for removal.",
   },
   {
     icon: "reply",
-    title: "AI Response Drafts",
-    description: "For legitimate negative reviews, get a professional response generated instantly. Copy, paste, protect your reputation.",
+    title: "Reply Drafts",
+    description: "For fair negative reviews, get a polite, professional reply ready to copy and paste.",
   },
 ];
 
 export function ReviewShield() {
   return (
-    <SectionWrapper id="review-shield" background="gray">
+    <SectionWrapper id="review-shield" background="navy">
       <AnimateOnScroll animation="fade-slide-up">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-mint rounded-full px-4 py-2 mb-6">
+          <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 mb-6">
             <Icon name="shield" size={16} className="text-teal" ariaHidden />
-            <span className="text-sm font-medium text-navy">7-day free trial · Included with Growth &amp; Pro</span>
+            <span className="text-sm font-medium text-white">7-day free trial · Included with Growth &amp; Pro</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
             Bad reviews don&apos;t have to stick.
           </h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Review Shield uses AI to monitor your Google reviews, detect policy violations,
-            and guide you through getting them removed — before they cost you customers.
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+            Review Shield checks your Google reviews every day. When one breaks Google&apos;s rules, it shows you why and walks you through reporting it.
           </p>
         </div>
       </AnimateOnScroll>
@@ -62,12 +61,12 @@ export function ReviewShield() {
           {SHIELD_FEATURES.map((feature, index) => (
             <AnimateOnScroll key={feature.title} animation="fade-slide-up" delay={index * 100}>
               <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-xl bg-mint flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-teal/20 flex items-center justify-center flex-shrink-0">
                   <Icon name={feature.icon} size={20} className="text-teal" ariaHidden />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-navy mb-1">{feature.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{feature.description}</p>
+                  <h3 className="text-base font-semibold text-white mb-1">{feature.title}</h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">{feature.description}</p>
                 </div>
               </div>
             </AnimateOnScroll>

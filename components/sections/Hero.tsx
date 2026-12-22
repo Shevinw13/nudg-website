@@ -19,8 +19,8 @@ export function Hero() {
 
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
             <p className="mt-6 text-lg text-gray-500 max-w-lg leading-relaxed mx-auto lg:mx-0">
-              Collect real-time feedback and grow your Google reviews — all from one text.
-              Get unfair reviews removed with AI-powered violation detection.
+              Ask customers for a Google review with one text. Keep every customer in one simple list.
+              Get help removing unfair reviews from Google.
             </p>
           </AnimateOnScroll>
 
@@ -29,11 +29,11 @@ export function Hero() {
             <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
               <div className="inline-flex items-center gap-2 bg-mint rounded-full px-4 py-2">
                 <Icon name="star" size={16} className="text-teal" ariaHidden />
-                <span className="text-sm font-medium text-navy">Every star increase drives 5–9% more revenue</span>
+                <span className="text-sm font-medium text-navy">One more star can mean up to 9% more sales</span>
               </div>
               <div className="inline-flex items-center gap-2 bg-mint rounded-full px-4 py-2">
                 <Icon name="trending-up" size={16} className="text-teal" ariaHidden />
-                <span className="text-sm font-medium text-navy">85% average response rate via text</span>
+                <span className="text-sm font-medium text-navy">Most customers reply to the text</span>
               </div>
             </div>
           </AnimateOnScroll>

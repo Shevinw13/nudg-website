@@ -30,7 +30,7 @@ export function BottomCta() {
           </h2>
 
           <p className="text-lg text-white/70 mb-8 max-w-lg">
-            Download Nudgli and try any plan free for 7 days. Try Review Shield free for 7 days, included with Growth and Pro.
+            Download Nudgli and try any plan free for 7 days.
           </p>
 
           <AppStoreBadge height={56} />
