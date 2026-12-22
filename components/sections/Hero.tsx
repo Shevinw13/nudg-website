@@ -1,7 +1,6 @@
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
-import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
 export function Hero() {
@@ -22,20 +21,6 @@ export function Hero() {
               Ask customers for a Google review with one text. Keep every customer in one simple list.
               Get help removing unfair reviews from Google.
             </p>
-          </AnimateOnScroll>
-
-          {/* Social proof stats */}
-          <AnimateOnScroll animation="fade-slide-up" delay={150}>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-              <div className="inline-flex items-center gap-2 bg-mint rounded-full px-4 py-2">
-                <Icon name="star" size={16} className="text-teal" ariaHidden />
-                <span className="text-sm font-medium text-navy">One more star can mean up to 9% more sales</span>
-              </div>
-              <div className="inline-flex items-center gap-2 bg-mint rounded-full px-4 py-2">
-                <Icon name="trending-up" size={16} className="text-teal" ariaHidden />
-                <span className="text-sm font-medium text-navy">Most customers reply to the text</span>
-              </div>
-            </div>
           </AnimateOnScroll>
 
           {/* App Store CTA */}

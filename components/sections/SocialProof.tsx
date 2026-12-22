@@ -13,7 +13,7 @@ export function SocialProof() {
             Why reviews matter
           </h2>
           <p className="text-gray-500 text-center mb-10 max-w-2xl mx-auto">
-            Research from Harvard shows that better ratings directly drive revenue, and responding to feedback lifts your overall score.
+            Research from Harvard shows that better ratings directly drive revenue, and most people check reviews before they call.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="bg-white rounded-2xl p-6 text-center shadow-sm border border-lightGray">
@@ -21,8 +21,8 @@ export function SocialProof() {
               <p className="text-sm text-gray-600">more sales for every extra star on your rating</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-sm border border-lightGray">
-              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">12%</p>
-              <p className="text-sm text-gray-600">more reviews when a business starts replying to them</p>
+              <p className="text-3xl md:text-4xl font-bold text-teal mb-2">47%</p>
+              <p className="text-sm text-gray-600">of people will not even consider a business with fewer than 20 reviews</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-sm border border-lightGray">
               <p className="text-3xl md:text-4xl font-bold text-teal mb-2">97%</p>
