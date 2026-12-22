@@ -13,7 +13,7 @@ const NUDGLI_WAY = [
   "One text, sent right after the job",
   "Customers reply in seconds, right from their phone",
   "You see every rating right away, then send your Google link with one tap",
-  "Asking works: about 8 in 10 people who are asked leave a review",
+  "Every customer gets asked, so reviews don't depend on luck",
   "Plans start at $19.99 a month, with a 7-day free trial",
 ];
 

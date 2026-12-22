@@ -158,6 +158,7 @@ export const INDUSTRIES: Industry[] = [
   { name: 'Electrical', icon: 'zap' },
   { name: 'Roofing', icon: 'home' },
   { name: 'Landscaping & Lawn Care', icon: 'tree' },
+  { name: 'Any business that runs on reviews', icon: 'more-horizontal' },
 ];
 
 export const VALUE_PROPOSITIONS: ValueProposition[] = [
