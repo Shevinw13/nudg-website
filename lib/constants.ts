@@ -153,12 +153,11 @@ export const PRICING_TIERS: PricingTier[] = [
 ];
 
 export const INDUSTRIES: Industry[] = [
-  { name: 'Home Services & Trades', icon: 'wrench', detail: 'Plumbing, HVAC, roofing, cleaning, landscaping' },
-  { name: 'Salons & Barbers', icon: 'scissors' },
-  { name: 'Auto Repair', icon: 'car' },
-  { name: 'Dental', icon: 'heart-pulse' },
-  { name: 'Spa, Fitness & Wellness', icon: 'dumbbell' },
-  { name: 'And More', icon: 'more-horizontal' },
+  { name: 'Plumbing', icon: 'wrench' },
+  { name: 'HVAC', icon: 'thermometer' },
+  { name: 'Electrical', icon: 'zap' },
+  { name: 'Roofing', icon: 'home' },
+  { name: 'Landscaping & Lawn Care', icon: 'tree' },
 ];
 
 export const VALUE_PROPOSITIONS: ValueProposition[] = [

@@ -34,16 +34,16 @@ export function SocialProof() {
 
       {/* Industries */}
       <AnimateOnScroll animation="fade-slide-up">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-2">
             Built for businesses that run on reputation.
           </h2>
           <p className="text-gray-500 mb-10 text-sm">Especially service pros, but any business that depends on reviews.</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-8">
             {INDUSTRIES.map((industry) => (
               <div
                 key={industry.name}
-                className="flex flex-col items-center gap-2 text-center"
+                className="flex flex-col items-center gap-2 text-center w-36"
               >
                 <div className="w-14 h-14 rounded-xl bg-mint flex items-center justify-center">
                   <Icon

@@ -5,7 +5,7 @@ const OLD_WAY = [
   "Ask in person, which feels awkward",
   "Most people say \"sure,\" then never do it",
   "Unhappy customers go straight to Google, and you never hear why",
-  "Maybe 1–2 reviews a month",
+  "Only about 1 in 20 customers leave a review on their own",
   "Customers call the competitor with more reviews",
 ];
 
@@ -13,7 +13,7 @@ const NUDGLI_WAY = [
   "One text, sent right after the job",
   "Customers reply in seconds, right from their phone",
   "You see every rating right away, then send your Google link with one tap",
-  "10–20+ new reviews a month",
+  "Asking works: about 8 in 10 people who are asked leave a review",
   "Plans start at $19.99 a month, with a 7-day free trial",
 ];
 
