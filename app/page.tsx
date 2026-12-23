@@ -45,9 +45,9 @@ export default function HomePage() {
       <Comparison />
       <ReviewShield />
       <CustomerList />
-      <Testimonials />
       <Pricing />
       <Faq />
+      <Testimonials />
       <FounderNote />
       <BottomCta />
       <script
