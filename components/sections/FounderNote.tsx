@@ -63,9 +63,6 @@ export function FounderNote() {
             </div>
           </div>
 
-          <div className="mt-8 text-center">
-            <p className="font-semibold text-navy">Built in Atlanta, Georgia.</p>
-          </div>
         </div>
       </AnimateOnScroll>
     </SectionWrapper>
