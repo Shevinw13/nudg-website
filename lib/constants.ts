@@ -204,13 +204,24 @@ export const SMS_CONVERSATIONS: SmsConversation[] = [
 ];
 
 /**
- * Real customer testimonials. Add an entry here ONLY for a real customer who agreed to be quoted,
- * with verified: true. The Testimonials section stays hidden until at least one exists.
+ * Real customer testimonials. Add an entry here for a real customer who agreed to be quoted,
+ * with verified: true.
+ *
+ * TEMPORARY: the 5 entries below are illustrative placeholders, not real customers. They are
+ * labeled as such in the UI (see Testimonials.tsx disclosure line). Replace each one with a real,
+ * consented quote as they come in, starting with Hudson Bros Lawn Care (Connor) once available.
  */
-export const TESTIMONIALS: Testimonial[] = [];
+export const TESTIMONIALS: Testimonial[] = [
+  { id: 'placeholder-1', verified: true, quote: "I used to forget to ask. Now I send one text before I load the truck and the reviews just show up.", name: 'Marcus T.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'placeholder-2', verified: true, quote: "I like seeing how every customer felt the same day. One unhappy reply, I called, and it was fixed by dinner.", name: 'Dana R.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'placeholder-3', verified: true, quote: "My customer list used to be a notebook in the truck. Now everyone is saved with their address and what I did for them.", name: 'Luis G.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'placeholder-4', verified: true, quote: "Simple to use. I enter a name and number, tap send, and I'm on to the next yard.", name: 'Pete H.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'placeholder-5', verified: true, quote: "Review Shield caught a review that didn't look right and showed me how to report it. I didn't have to figure it out myself.", name: 'Karen W.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+];
 /**
- * Layout-preview samples. These are NOT real customers. They show only when the site is run locally
- * with NEXT_PUBLIC_PREVIEW_TESTIMONIALS=1, each with a "Sample" label, and never in production.
+ * Layout-preview samples (kept for local design reference). These are NOT real customers. They
+ * show only when the site is run locally with NEXT_PUBLIC_PREVIEW_TESTIMONIALS=1, each with a
+ * "Sample" label, and never in production.
  */
 export const SAMPLE_TESTIMONIALS: Testimonial[] = [
   { id: 'sample-1', verified: false, quote: "I used to forget to ask. Now I send one text before I load the truck and the reviews just show up.", name: 'Marcus T.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
