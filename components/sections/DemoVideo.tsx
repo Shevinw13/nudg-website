@@ -6,10 +6,10 @@ import { Burst, STORY_VIDEO_LABEL } from "@/components/sections/HowItWorks";
 // The 50-second story video, right under the hero so visitors see the product in action first.
 export function DemoVideo() {
   return (
-    <SectionWrapper id="how-it-works" background="mint">
+    <SectionWrapper id="how-it-works" background="mint" sectionClassName="pb-0 lg:pb-0">
       {/* 50-second story video: wide on tablet/desktop, tall on phones. Only the visible one loads. */}
       <AnimateOnScroll animation="fade-slide-up">
-        <div className="max-w-5xl mx-auto mb-16">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
             <span className="inline-block bg-amber-300 border-[2.5px] border-navy rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-navy shadow-[3px_3px_0_0_#0B1D3A] -rotate-2">
               Watch

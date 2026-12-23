@@ -143,7 +143,7 @@ export const STORY_VIDEO_LABEL =
 
 export function HowItWorks() {
   return (
-    <SectionWrapper id="how-it-works-steps" background="mint">
+    <SectionWrapper id="how-it-works-steps" background="mint" sectionClassName="pt-6 lg:pt-10">
       <AnimateOnScroll animation="fade-slide-up">
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy">
