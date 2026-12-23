@@ -11,7 +11,7 @@ const SHIELD_FEATURES = [
   },
   {
     icon: "alert-circle",
-    title: "Spots Rule-Breaking Reviews",
+    title: "Spots Fake and Unfair Reviews",
     description: "Shows which Google rule a review may break, like spam, fake reviews or harassment, and why.",
   },
   {
@@ -36,10 +36,10 @@ export function ReviewShield() {
             <span className="text-sm font-medium text-white">7-day free trial · Included with Growth &amp; Pro</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Bad reviews don&apos;t have to stick.
+            Fake or unfair reviews don&apos;t have to stick.
           </h2>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Review Shield checks your Google reviews every day. When one breaks Google&apos;s rules, it shows you why and walks you through reporting it.
+            Review Shield checks your Google page every day. Spot a fake or unfair 1-star, and it walks you through reporting it to Google.
           </p>
         </div>
       </AnimateOnScroll>

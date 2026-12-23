@@ -6,7 +6,7 @@ const CUSTOMER_FEATURES = [
   {
     icon: "users",
     title: "Saved automatically",
-    description: "Every customer you text is added with their rating, feedback, job notes and address.",
+    description: "Everyone you text is saved with their name, phone, address, the job, and how they rated you.",
   },
   {
     icon: "zap",
@@ -16,7 +16,7 @@ const CUSTOMER_FEATURES = [
   {
     icon: "bell",
     title: "Know who to follow up with",
-    description: "See who is unhappy, who is waiting for your Google link, and who you already asked.",
+    description: "See who is waiting on a call back and who is ready to ask again. No more notebook or lost numbers.",
   },
   {
     icon: "phone",
@@ -31,10 +31,10 @@ export function CustomerList() {
       <AnimateOnScroll animation="fade-slide-up">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-3">
-            Your customer list builds itself.
+            A customer CRM that builds itself.
           </h2>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Think of it as a simple CRM that runs on its own. Nothing to set up.
+            Every customer you text is saved for you. Nothing to set up.
           </p>
         </div>
       </AnimateOnScroll>

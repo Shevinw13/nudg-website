@@ -86,7 +86,7 @@ function PanelText({ title, children }: { title: string; children: ReactNode }) 
 const PHONE_STEPS: { title: string; description: string; burst: string; burstColor?: string; visual: ReactNode }[] = [
   {
     title: "They reply with a rating",
-    description: "Your customer gets a friendly text from your business and rates you 1 to 5. No app or link needed.",
+    description: "Your customer rates you 1 to 5 by text. No app or link needed. Every answer comes into your Nudgli inbox.",
     burst: "BZZT!",
     visual: (
       <>
@@ -99,8 +99,8 @@ const PHONE_STEPS: { title: string; description: string; burst: string; burstCol
     ),
   },
   {
-    title: "Send your Google link",
-    description: "You get a push alert with every rating. Send your Google review link with one tap while the job is fresh.",
+    title: "If they're thrilled, send your Google link",
+    description: "You get an alert with every rating. If someone is thrilled, send them your Google review link while the job is fresh.",
     burst: "DING!",
     burstColor: "#5EEAD4",
     visual: (
@@ -120,8 +120,8 @@ const PHONE_STEPS: { title: string; description: string; burst: string; burstCol
     ),
   },
   {
-    title: "Hear about problems first",
-    description: "Low ratings are asked what went wrong. The answer lands in your inbox so you can call and make it right.",
+    title: "See problems the same day",
+    description: "If someone isn't happy, you see it right away and can call them while you can still fix it.",
     burst: "FIX IT!",
     burstColor: "#FCA5A5",
     visual: (
@@ -152,7 +152,7 @@ export function HowItWorks() {
             How It Works
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">
-            One tap after each job. Nudgli handles the rest.
+            You do great work. Your happy customers forget to post. Nudgli asks for you, in about 10 seconds.
           </p>
         </div>
       </AnimateOnScroll>
@@ -244,8 +244,8 @@ export function HowItWorks() {
                 </div>
               </div>
               <div className="mt-6">
-                <PanelText title="Send a text before you drive off">
-                  Enter the customer&apos;s name and number, then tap send. It takes under 10 seconds.
+                <PanelText title="Ask for the review with one text">
+                  After a job, type in the customer&apos;s name and number. They get a text from your business asking how you did, 1 to 5. That&apos;s about 10 seconds of your time.
                 </PanelText>
               </div>
             </div>

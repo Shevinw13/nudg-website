@@ -17,9 +17,8 @@ export function Hero() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
-            <p className="mt-6 text-lg text-gray-500 max-w-lg leading-relaxed mx-auto lg:mx-0">
-              Ask customers for a Google review with one text. Keep every customer in one simple list.
-              Get help removing unfair reviews from Google.
+            <p className="mt-6 text-lg text-gray-500 max-w-xl leading-relaxed mx-auto lg:mx-0">
+              Nudgli asks every customer for a Google review with one text after the job. You see how each one felt the same day, keep them all in a CRM that builds itself, and get help reporting fake or unfair reviews.
             </p>
           </AnimateOnScroll>
 

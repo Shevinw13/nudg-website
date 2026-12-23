@@ -76,7 +76,7 @@ export function Pricing() {
       </AnimateOnScroll>
 
       <div className="text-center text-sm text-gray-500 mt-10 space-y-1">
-        <p>Every paid plan has a 7-day free trial. Review Shield is included with Growth and Pro. Texting starts after your first payment.</p>
+        <p>Every paid plan has a 7-day free trial. Review Shield is included with Growth and Pro. Texting starts after your first payment, once carriers verify your business (usually 2–5 business days).</p>
         <p>Hit your monthly limit? You can upgrade anytime. Your limit resets each billing month.</p>
         <p>Cancel anytime. Subscriptions are managed through the Apple App Store.</p>
       </div>
