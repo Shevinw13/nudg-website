@@ -37,7 +37,10 @@ export function PricingCard({
       {features && features.length > 0 && (
         <ul className="text-sm text-gray-600 space-y-2 mb-6">
           {features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2">
+            <li
+              key={feature}
+              className={`flex items-start gap-2 ${feature.startsWith("Review Shield") ? "bg-mint rounded-lg px-2 py-1.5 -mx-2 font-semibold text-navy" : ""}`}
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0CBFA6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5" aria-hidden="true">
                 <path d="M20 6L9 17l-5-5" />
               </svg>

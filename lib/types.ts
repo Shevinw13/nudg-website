@@ -25,6 +25,8 @@ export interface PricingTier {
 
 export interface Testimonial {
   id: string;
+  /** Only true for a real customer who agreed to be quoted. Unverified entries never show on the live site. */
+  verified: boolean;
   quote: string;
   name: string;
   title: string;

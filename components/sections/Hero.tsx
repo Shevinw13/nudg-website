@@ -1,8 +1,29 @@
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
+const HERO_STEPS = [
+  {
+    title: "Ask every customer with one text",
+    description:
+      "Send a text in about 10 seconds. Customers rate you 1 to 5, and you can send your Google review link to any customer you choose.",
+  },
+  {
+    title: "Know how every customer felt",
+    description:
+      "Every answer lands in your inbox the same day, so you can call anyone who isn't happy while you can still fix it.",
+  },
+  {
+    title: "A customer CRM that builds itself",
+    description:
+      "Every customer you text is saved with their name, phone, address, job and rating. See who's waiting on a call and who's ready to ask again.",
+  },
+  {
+    title: "Protect your Google page",
+    description:
+      "Review Shield flags reviews that look fake or unfair and walks you through reporting them. For a real bad review, it writes a polite reply.",
+  },
+];
 export function Hero() {
   return (
     <SectionWrapper id="hero" background="white">
@@ -17,18 +38,24 @@ export function Hero() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
-            <p className="mt-6 text-lg text-gray-500 max-w-xl leading-relaxed mx-auto lg:mx-0">
-              Nudgli asks every customer for a Google review with one text after the job. You see how each one felt the same day, keep them all in a CRM that builds itself, and get help reporting fake or unfair reviews.
+            <p className="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed mx-auto lg:mx-0">
+              Get more Google reviews, understand every customer experience, build your customer database, and protect your online reputation, all from one simple app.
             </p>
+            <ol className="mt-8 max-w-xl text-left mx-auto lg:mx-0 divide-y divide-gray-200 border-t border-gray-200">
+              {HERO_STEPS.map((step, i) => (
+                <li key={step.title} className="flex gap-4 py-4">
+                  <span className="flex-shrink-0 w-9 text-2xl font-bold text-teal leading-none pt-0.5" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-bold uppercase tracking-wide text-navy">{step.title}</h2>
+                    <p className="text-[15px] text-gray-600 leading-relaxed mt-1">{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </AnimateOnScroll>
 
-          {/* App Store CTA */}
-          <AnimateOnScroll animation="fade-slide-up" delay={300}>
-            <div className="mt-10 flex flex-col items-center gap-2">
-              <AppStoreBadge />
-              <p className="text-sm text-gray-500">Available for iPhone in the US</p>
-            </div>
-          </AnimateOnScroll>
         </div>
 
         {/* Phone mockup — right column on desktop */}

@@ -127,7 +127,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'Starter',
     price: '$19.99/mo',
     smsQuota: '50 review requests/month',
-    description: 'Solo operators just getting started',
+    description: 'Best for solo operators just getting started',
     highlighted: false,
     features: ['Two ways to send: ask for a rating first, or send your Google link', 'Feedback inbox', 'Dashboard with your results', 'Push alerts', 'Review Shield not included'],
   },
@@ -136,17 +136,17 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'Growth',
     price: '$39.99/mo',
     smsQuota: '200 review requests/month',
-    description: 'Growing businesses with steady clients',
+    description: 'Best for growing businesses that want to protect their Google page',
     highlighted: true,
     badge: 'Most Popular',
-    features: ['Everything in Starter', 'Review Shield: daily checks of your Google reviews', 'Help reporting rule-breaking reviews to Google', 'Reply drafts for negative reviews', 'Includes 7-day Review Shield free trial for new accounts'],
+    features: ['Review Shield: daily checks of your Google reviews', 'Help reporting fake or unfair reviews to Google', 'Polite reply drafts for negative reviews', 'Everything in Starter', '7-day free trial'],
   },
   {
     id: 'pro',
     name: 'Pro',
     price: '$69.99/mo',
     smsQuota: '500 review requests/month',
-    description: 'High-volume service businesses',
+    description: 'Best for busy crews and high-volume businesses',
     highlighted: false,
     features: ['Everything in Growth', 'Priority support', 'More review requests every month'],
   },
@@ -203,14 +203,19 @@ export const SMS_CONVERSATIONS: SmsConversation[] = [
   },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: 'testimonial-1',
-    quote: "Nudgli made getting reviews effortless. I simply enter the customer's number before I leave the job and the reviews start coming in. It's the simplest tool we've added to our business.",
-    name: 'Tom R.',
-    title: 'Owner',
-    businessType: 'HVAC Company',
-    rating: 5,
-    avatarSrc: '/images/icons/avatar-placeholder.svg',
-  },
+/**
+ * Real customer testimonials. Add an entry here ONLY for a real customer who agreed to be quoted,
+ * with verified: true. The Testimonials section stays hidden until at least one exists.
+ */
+export const TESTIMONIALS: Testimonial[] = [];
+/**
+ * Layout-preview samples. These are NOT real customers. They show only when the site is run locally
+ * with NEXT_PUBLIC_PREVIEW_TESTIMONIALS=1, each with a "Sample" label, and never in production.
+ */
+export const SAMPLE_TESTIMONIALS: Testimonial[] = [
+  { id: 'sample-1', verified: false, quote: "I used to forget to ask. Now I send one text before I load the truck and the reviews just show up.", name: 'Marcus T.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'sample-2', verified: false, quote: "I like seeing how every customer felt the same day. One unhappy reply, I called, and it was fixed by dinner.", name: 'Dana R.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'sample-3', verified: false, quote: "My customer list used to be a notebook in the truck. Now everyone is saved with their address and what I did for them.", name: 'Luis G.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'sample-4', verified: false, quote: "Simple to use. I enter a name and number, tap send, and I'm on to the next yard.", name: 'Pete H.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
+  { id: 'sample-5', verified: false, quote: "Review Shield caught a review that didn't look right and showed me how to report it. I didn't have to figure it out myself.", name: 'Karen W.', title: 'Owner', businessType: 'Lawn Care Provider', rating: 5, avatarSrc: '' },
 ];

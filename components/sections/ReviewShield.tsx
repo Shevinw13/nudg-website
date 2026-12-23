@@ -7,7 +7,7 @@ const SHIELD_FEATURES = [
   {
     icon: "shield",
     title: "Checks Every Day",
-    description: "Checks your Google page throughout the day, so you don't have to keep looking.",
+    description: "Checks your Google page once a day, so you don't have to keep looking.",
   },
   {
     icon: "alert-circle",

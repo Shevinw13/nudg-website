@@ -1,5 +1,7 @@
 import { Hero } from '@/components/sections/Hero';
 import { HowItWorks } from '@/components/sections/HowItWorks';
+import { DemoVideo } from '@/components/sections/DemoVideo';
+import { Testimonials } from '@/components/sections/Testimonials';
 import { ReviewShield } from '@/components/sections/ReviewShield';
 import { CustomerList } from '@/components/sections/CustomerList';
 import { SocialProof } from '@/components/sections/SocialProof';
@@ -37,11 +39,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <DemoVideo />
       <SocialProof />
       <Comparison />
       <HowItWorks />
       <ReviewShield />
       <CustomerList />
+      <Testimonials />
       <Pricing />
       <Faq />
       <FounderNote />
