@@ -40,9 +40,9 @@ export default function HomePage() {
     <>
       <Hero />
       <DemoVideo />
+      <HowItWorks />
       <SocialProof />
       <Comparison />
-      <HowItWorks />
       <ReviewShield />
       <CustomerList />
       <Testimonials />
