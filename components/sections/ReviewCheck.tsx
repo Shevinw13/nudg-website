@@ -2,6 +2,10 @@
 
 /**
  * Free Google Review Check (nudgli.app/check/<code>).
+ * A ranked leaderboard (most reviews, then rating: how customers compare),
+ * the emailed business highlighted in its place, a reachable next goal, and how
+ * Nudgli closes the gap.
+ *
  * Data loads only after the page runs in a real browser, so email link scanners
  * that just fetch the URL never trigger a paid Google lookup. Any problem shows
  * the free-trial version of the page, never an error.
@@ -10,6 +14,8 @@ import { useEffect, useState } from 'react';
 import { AppStoreBadge } from '@/components/ui/AppStoreBadge';
 
 const FUNCTION_URL = 'https://lbecvdpvxjllrzrxscly.supabase.co/functions/v1/review-check';
+/** Example pace for the "how long" math. Labeled as an example on the page. */
+const EXAMPLE_REVIEWS_PER_WEEK = 2;
 
 interface Place {
   id: string;
@@ -17,17 +23,33 @@ interface Place {
   rating: number | null;
   reviews: number;
 }
+interface BoardEntry extends Place {
+  isYou: boolean;
+}
 interface Comparison {
   query: string;
   you: Place | null;
-  yourRank: number | null;
-  competitors: Place[];
   leader: Place | null;
-  reviewsToPassLeader: number | null;
+  board: BoardEntry[];
+  boardRank: number | null;
+  nextUp: { name: string; reviews: number; reviewsToPass: number } | null;
+  topRating: number | null;
 }
 type State = { kind: 'loading' } | { kind: 'ready'; c: Comparison } | { kind: 'fallback' };
 
 const CODE = /^[a-z0-9]{8}$/;
+const clean = (name: string) => name.replace(/\.+$/, '');
+const n = (x: number) => x.toLocaleString('en-US');
+
+/** Only show the example pace when the goal is within about 6 months. */
+const MAX_EXAMPLE_WEEKS = 26;
+function exampleWeeks(reviews: number): number {
+  return Math.max(1, Math.ceil(reviews / EXAMPLE_REVIEWS_PER_WEEK));
+}
+function weeksLabel(weeks: number): string {
+  if (weeks < 9) return `${weeks} week${weeks === 1 ? '' : 's'}`;
+  return `about ${Math.round(weeks / 4.33)} months`;
+}
 
 export function ReviewCheck({ code }: { code: string }) {
   const [state, setState] = useState<State>({ kind: 'loading' });
@@ -46,7 +68,9 @@ export function ReviewCheck({ code }: { code: string }) {
       signal: ctrl.signal,
     })
       .then((r) => r.json())
-      .then((d) => setState(d?.ok && d.comparison ? { kind: 'ready', c: d.comparison } : { kind: 'fallback' }))
+      .then((d) =>
+        setState(d?.ok && Array.isArray(d.comparison?.board) ? { kind: 'ready', c: d.comparison } : { kind: 'fallback' }),
+      )
       .catch(() => setState({ kind: 'fallback' }))
       .finally(() => clearTimeout(timer));
     return () => {
@@ -69,90 +93,210 @@ export function ReviewCheck({ code }: { code: string }) {
       <div>
         <h1 className="text-3xl md:text-5xl font-bold text-navy">See how your Google reviews stack up</h1>
         <p className="mt-4 text-lg text-gray-600 leading-relaxed">
-          When customers search for your trade, they compare stars and review counts. Nudgli sends one text after every
-          job, and happy customers get your Google review link while the job is still fresh.
+          When customers search for your trade, they compare two things first: the star rating and the number of
+          reviews. Nudgli sends one text after every job, and happy customers get your Google review link while the
+          job is still fresh.
         </p>
+        <HowItWorks />
         <Cta />
       </div>
     );
   }
 
   const { c } = state;
-  const all = [...(c.you ? [c.you] : []), ...c.competitors];
-  const max = Math.max(1, ...all.map((p) => p.reviews));
+  const you = c.you;
+  const total = c.board.length;
+  const max = Math.max(1, ...c.board.map((e) => e.reviews));
+  const leader = c.board[0];
+  const isFirst = c.boardRank === 1;
 
   return (
     <div>
+      {/* Hero */}
       <p className="text-sm font-semibold tracking-wide uppercase text-teal">Free Google review check</p>
-      <h1 className="mt-2 text-3xl md:text-5xl font-bold text-navy">
-        {c.you ? `How ${c.you.name} compares` : 'Who shows up on Google'}
+      <h1 className="mt-2 text-3xl md:text-5xl font-bold text-navy leading-tight">
+        {you && c.boardRank
+          ? isFirst
+            ? `${clean(you.name)} leads on Google reviews`
+            : `${clean(you.name)} ranks #${c.boardRank} of ${total} on Google reviews`
+          : `Who customers see first for “${c.query}”`}
       </h1>
-      <p className="mt-3 text-gray-600">
-        Top results for a Google search of <span className="font-semibold text-navy">“{c.query}”</span>, as of today.
+      <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+        When someone searches <span className="font-semibold text-navy">“{c.query}”</span>, they compare two things
+        first: <span className="font-semibold text-navy">how many reviews</span> you have and{' '}
+        <span className="font-semibold text-navy">your star rating</span>. Here&apos;s how you stack up against the top
+        results today.
       </p>
 
-      <ul className="mt-8 space-y-3">
-        {c.you && <Row place={c.you} max={max} you rank={c.yourRank} />}
-        {c.competitors.map((p) => (
-          <Row key={p.id} place={p} max={max} />
-        ))}
-      </ul>
+      {/* Stats */}
+      {you && (
+        <div className="mt-8 grid grid-cols-3 gap-3">
+          <Stat label="Your reviews" value={n(you.reviews)} sub={isFirst ? 'Most nearby' : `#1 has ${n(leader.reviews)}`} />
+          <Stat
+            label="Your rating"
+            value={you.rating != null ? `${you.rating.toFixed(1)}★` : '—'}
+            sub={c.topRating != null ? `Best nearby ${c.topRating.toFixed(1)}★` : ''}
+          />
+          <Stat label="Your rank" value={`#${c.boardRank}`} sub={`of ${total} businesses`} highlight />
+        </div>
+      )}
 
-      <div className="mt-8 rounded-2xl bg-navy text-white p-6 md:p-8">
-        {c.you == null ? (
-          <p className="text-xl md:text-2xl font-bold">
-            Your business isn&apos;t in Google&apos;s top 20 for this search. More recent reviews help you get seen.
-          </p>
-        ) : c.reviewsToPassLeader && c.reviewsToPassLeader > 0 && c.leader ? (
-          <p className="text-xl md:text-2xl font-bold">
-            You need <span className="text-teal">{c.reviewsToPassLeader.toLocaleString()} more reviews</span> to pass{' '}
-            {c.leader.name.replace(/\.+$/, '')}.
-          </p>
-        ) : (
-          <p className="text-xl md:text-2xl font-bold">
-            You have the most reviews here. <span className="text-teal">Keep the lead.</span>
+      {/* Leaderboard */}
+      <section className="mt-10" aria-labelledby="board-title">
+        <h2 id="board-title" className="text-xl md:text-2xl font-bold text-navy">
+          Google review leaderboard
+        </h2>
+        <p className="mt-1 text-sm text-gray-500">Ranked by number of reviews, then star rating.</p>
+        <ol className="mt-4 rounded-2xl border border-gray-200 overflow-hidden divide-y divide-gray-200">
+          {c.board.map((e, i) => (
+            <li key={e.id} className={`flex items-center gap-3 md:gap-4 px-4 py-4 ${e.isYou ? 'bg-mint' : 'bg-white'}`}>
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                  e.isYou ? 'bg-teal text-white' : i === 0 ? 'bg-navy text-white' : 'bg-gray-100 text-navy'
+                }`}
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-navy">
+                  {e.name}
+                  {e.isYou && (
+                    <span className="ml-2 inline-block rounded-full bg-teal px-2 py-0.5 align-middle text-[11px] font-bold uppercase text-white">
+                      You
+                    </span>
+                  )}
+                </p>
+                <div className="mt-2 h-2 rounded-full bg-gray-100 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${e.isYou ? 'bg-teal' : 'bg-navy/30'}`}
+                    style={{ width: `${Math.max(2, Math.round((e.reviews / max) * 100))}%` }}
+                  />
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="font-bold text-navy">{n(e.reviews)}</p>
+                <p className="text-xs text-gray-500">{e.rating != null ? `${e.rating.toFixed(1)}★ · reviews` : 'reviews'}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {!you && (
+          <p className="mt-3 text-sm text-gray-600">
+            Your business isn&apos;t in Google&apos;s top 20 results for this search, so customers searching this way
+            may not see you at all.
           </p>
         )}
-        <p className="mt-3 text-white/80">
-          Nudgli texts every customer after the job. They rate it with one reply, and happy customers get your Google
-          link in one tap. You do great work; this makes sure Google shows it.
-        </p>
+      </section>
+
+      {/* Goal */}
+      <div className="mt-8 rounded-2xl bg-navy text-white p-6 md:p-8">
+        {you && c.nextUp && c.boardRank ? (
+          <>
+            <p className="text-sm font-semibold uppercase tracking-wide text-teal">Your next goal</p>
+            <p className="mt-2 text-2xl md:text-3xl font-bold leading-snug">
+              {n(c.nextUp.reviewsToPass)} more review{c.nextUp.reviewsToPass === 1 ? '' : 's'} moves you up to #
+              {c.boardRank - 1}, past {clean(c.nextUp.name)}.
+            </p>
+            {c.boardRank > 2 && (
+              <p className="mt-3 text-white/80">
+                #1 {clean(leader.name)} has {n(leader.reviews)} reviews. Every job you finish is a chance to close
+                that gap.
+              </p>
+            )}
+            {exampleWeeks(c.nextUp.reviewsToPass) <= MAX_EXAMPLE_WEEKS ? (
+              <p className="mt-4 text-sm text-white/60">
+                Example: if {EXAMPLE_REVIEWS_PER_WEEK} customers a week leave a review, you&apos;d pass{' '}
+                {clean(c.nextUp.name)} in {weeksLabel(exampleWeeks(c.nextUp.reviewsToPass))}.
+              </p>
+            ) : (
+              <p className="mt-4 text-white/80">
+                Fastest way to close a big gap: import your past customers from Contacts or a spreadsheet and ask them
+                too. Every happy customer you never asked is a review waiting to happen.
+              </p>
+            )}
+          </>
+        ) : you && isFirst ? (
+          <>
+            <p className="text-sm font-semibold uppercase tracking-wide text-teal">You&apos;re #1</p>
+            <p className="mt-2 text-2xl md:text-3xl font-bold leading-snug">Keep the lead.</p>
+            <p className="mt-3 text-white/80">
+              Customers trust recent reviews. A steady stream of new 5-star reviews keeps you on top and keeps your
+              rating fresh.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="text-sm font-semibold uppercase tracking-wide text-teal">Your next goal</p>
+            <p className="mt-2 text-2xl md:text-3xl font-bold leading-snug">Get on the board.</p>
+            <p className="mt-3 text-white/80">
+              More recent Google reviews help customers find you and choose you over the businesses above.
+            </p>
+          </>
+        )}
+        {you && c.topRating != null && you.rating != null && you.rating < c.topRating && (
+          <p className="mt-3 text-white/80">Fresh 5-star reviews also lift your {you.rating.toFixed(1)}★ average.</p>
+        )}
       </div>
 
+      <HowItWorks />
       <Cta />
-      <p className="mt-8 text-xs text-gray-500">Data from Google. Ratings and review counts are live and can change.</p>
+      <p className="mt-8 text-xs text-gray-500">
+        Data from Google for the search “{c.query}”. Ratings and review counts are live and can change. The weekly
+        pace above is an example, not a prediction.
+      </p>
     </div>
   );
 }
 
-function Row({ place, max, you = false, rank = null }: { place: Place; max: number; you?: boolean; rank?: number | null }) {
+function Stat({ label, value, sub, highlight = false }: { label: string; value: string; sub: string; highlight?: boolean }) {
   return (
-    <li className={`rounded-xl border p-4 ${you ? 'border-teal bg-mint' : 'border-gray-200 bg-white'}`}>
-      {you && <p className="text-xs font-bold uppercase tracking-wide text-teal">You{rank ? ` · #${rank} on Google` : ''}</p>}
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-3">
-        <p className="font-semibold text-navy">{place.name}</p>
-        <p className="shrink-0 text-sm text-gray-700">
-          {place.rating != null ? `${place.rating.toFixed(1)} ★ · ` : ''}
-          <span className="font-semibold">{place.reviews.toLocaleString()}</span> reviews
-        </p>
-      </div>
-      <div className="mt-2 h-2 rounded-full bg-gray-100 overflow-hidden">
-        <div
-          className={`h-full rounded-full ${you ? 'bg-teal' : 'bg-navy/40'}`}
-          style={{ width: `${Math.max(2, Math.round((place.reviews / max) * 100))}%` }}
-        />
-      </div>
-    </li>
+    <div className={`rounded-2xl p-4 ${highlight ? 'bg-teal text-white' : 'bg-gray-50 border border-gray-200'}`}>
+      <p className={`text-xs font-semibold uppercase tracking-wide ${highlight ? 'text-white/80' : 'text-gray-500'}`}>
+        {label}
+      </p>
+      <p className={`mt-1 text-2xl md:text-3xl font-bold ${highlight ? 'text-white' : 'text-navy'}`}>{value}</p>
+      <p className={`mt-1 text-xs ${highlight ? 'text-white/80' : 'text-gray-500'}`}>{sub}</p>
+    </div>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    { t: 'Finish the job, tap send', d: 'Nudgli texts your customer one quick question. About 10 seconds.' },
+    { t: 'They rate it with one reply', d: 'No app or login for them. Just a number from 1 to 5.' },
+    {
+      t: 'Happy customers get your Google link',
+      d: 'While the job is still fresh. If someone is unhappy, you hear right away and can make it right.',
+    },
+  ];
+  return (
+    <section className="mt-10" aria-labelledby="how-title">
+      <h2 id="how-title" className="text-xl md:text-2xl font-bold text-navy">
+        How Nudgli closes the gap
+      </h2>
+      <ol className="mt-4 grid gap-3 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li key={s.t} className="rounded-2xl border border-gray-200 bg-white p-5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-mint text-sm font-bold text-teal">
+              {i + 1}
+            </span>
+            <p className="mt-3 font-semibold text-navy">{s.t}</p>
+            <p className="mt-1 text-sm text-gray-600">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
 function Cta() {
   return (
-    <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+    <div className="mt-8 rounded-2xl bg-mint p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div className="flex-1">
+        <p className="text-lg font-bold text-navy">Start getting more 5-star reviews</p>
+        <p className="text-gray-600">Free 7-day trial. Set up in a few minutes.</p>
+      </div>
       <AppStoreBadge />
-      <p className="text-gray-600">
-        <span className="font-semibold text-navy">Free 7-day trial.</span> Set up in a few minutes.
-      </p>
     </div>
   );
 }
