@@ -25,10 +25,12 @@ interface Place {
 }
 interface BoardEntry extends Place {
   isYou: boolean;
+  rank: number;
 }
 interface Comparison {
   query: string;
   you: Place | null;
+  yourRank: number | null;
   leader: Place | null;
   board: BoardEntry[];
   boardRank: number | null;
@@ -40,6 +42,14 @@ type State = { kind: 'loading' } | { kind: 'ready'; c: Comparison } | { kind: 'f
 const CODE = /^[a-z0-9]{8}$/;
 const clean = (name: string) => name.replace(/\.+$/, '');
 const n = (x: number) => x.toLocaleString('en-US');
+
+/** Rows to show: the top 5, plus the business above you, you, and the one below. */
+function visibleRows(board: BoardEntry[], boardRank: number | null): Array<BoardEntry | 'gap'> {
+  const TOP = 5;
+  if (!boardRank || boardRank <= TOP + 1) return board.slice(0, Math.max(TOP + 1, (boardRank ?? 0) + 1));
+  const near = board.slice(boardRank - 2, boardRank + 1);
+  return [...board.slice(0, TOP), 'gap', ...near];
+}
 
 /** Only show the example pace when the goal is within about 6 months. */
 const MAX_EXAMPLE_WEEKS = 26;
@@ -119,13 +129,13 @@ export function ReviewCheck({ code }: { code: string }) {
           ? isFirst
             ? `${clean(you.name)} leads on Google reviews`
             : `${clean(you.name)} ranks #${c.boardRank} of ${total} on Google reviews`
-          : `Who customers see first for “${c.query}”`}
+          : `Who customers see on Google for “${c.query}”`}
       </h1>
       <p className="mt-4 text-lg text-gray-600 leading-relaxed">
         When someone searches <span className="font-semibold text-navy">“{c.query}”</span>, they compare two things
         first: <span className="font-semibold text-navy">how many reviews</span> you have and{' '}
-        <span className="font-semibold text-navy">your star rating</span>. Here&apos;s how you stack up against the top
-        results today.
+        <span className="font-semibold text-navy">your star rating</span>. Below are the {total} businesses Google
+        shows for that search, ranked the way customers compare them.
       </p>
 
       {/* Stats */}
@@ -137,7 +147,7 @@ export function ReviewCheck({ code }: { code: string }) {
             value={you.rating != null ? `${you.rating.toFixed(1)}★` : '—'}
             sub={c.topRating != null ? `Best nearby ${c.topRating.toFixed(1)}★` : ''}
           />
-          <Stat label="Your rank" value={`#${c.boardRank}`} sub={`of ${total} businesses`} highlight />
+          <Stat label="Your rank" value={`#${c.boardRank}`} sub={`of ${total} on Google`} highlight />
         </div>
       )}
 
@@ -146,16 +156,23 @@ export function ReviewCheck({ code }: { code: string }) {
         <h2 id="board-title" className="text-xl md:text-2xl font-bold text-navy">
           Google review leaderboard
         </h2>
-        <p className="mt-1 text-sm text-gray-500">Ranked by number of reviews, then star rating.</p>
+        <p className="mt-1 text-sm text-gray-500">
+          The {total} businesses Google shows for “{c.query}”, ranked by number of reviews, then star rating.
+        </p>
         <ol className="mt-4 rounded-2xl border border-gray-200 overflow-hidden divide-y divide-gray-200">
-          {c.board.map((e, i) => (
+          {visibleRows(c.board, c.boardRank).map((e, idx) =>
+            e === 'gap' ? (
+              <li key={`gap-${idx}`} className="px-4 py-2 bg-gray-50 text-center text-sm text-gray-400" aria-hidden="true">
+                ⋯
+              </li>
+            ) : (
             <li key={e.id} className={`flex items-center gap-3 md:gap-4 px-4 py-4 ${e.isYou ? 'bg-mint' : 'bg-white'}`}>
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                  e.isYou ? 'bg-teal text-white' : i === 0 ? 'bg-navy text-white' : 'bg-gray-100 text-navy'
+                  e.isYou ? 'bg-teal text-white' : e.rank === 1 ? 'bg-navy text-white' : 'bg-gray-100 text-navy'
                 }`}
               >
-                {i + 1}
+                {e.rank}
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-navy">
@@ -178,8 +195,15 @@ export function ReviewCheck({ code }: { code: string }) {
                 <p className="text-xs text-gray-500">{e.rating != null ? `${e.rating.toFixed(1)}★ · reviews` : 'reviews'}</p>
               </div>
             </li>
-          ))}
+            ),
+          )}
         </ol>
+        {you && c.yourRank && (
+          <p className="mt-3 text-sm text-gray-600">
+            Google lists you <span className="font-semibold text-navy">#{c.yourRank}</span> in its results for this
+            search. More reviews help you show up higher.
+          </p>
+        )}
         {!you && (
           <p className="mt-3 text-sm text-gray-600">
             Your business isn&apos;t in Google&apos;s top 20 results for this search, so customers searching this way
@@ -241,8 +265,8 @@ export function ReviewCheck({ code }: { code: string }) {
       <HowItWorks />
       <Cta />
       <p className="mt-8 text-xs text-gray-500">
-        Data from Google for the search “{c.query}”. Ratings and review counts are live and can change. The weekly
-        pace above is an example, not a prediction.
+        Data from Google: the top {total} results for “{c.query}”. Google may list more businesses further down.
+        Ratings and review counts are live and can change. Any weekly pace shown is an example, not a prediction.
       </p>
     </div>
   );
