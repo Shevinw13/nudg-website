@@ -12,6 +12,8 @@
  */
 import { useEffect, useState } from 'react';
 import { AppStoreBadge } from '@/components/ui/AppStoreBadge';
+import { Icon } from '@/components/ui/Icon';
+import { VALUE_PROPOSITIONS } from '@/lib/constants';
 
 const FUNCTION_URL = 'https://lbecvdpvxjllrzrxscly.supabase.co/functions/v1/review-check';
 /** Example pace for the "how long" math. Labeled as an example on the page. */
@@ -40,6 +42,7 @@ interface Comparison {
 type State = { kind: 'loading' } | { kind: 'ready'; c: Comparison } | { kind: 'fallback' };
 
 const CODE = /^[a-z0-9]{8}$/;
+const MIN_BOARD = 4;
 const clean = (name: string) => name.replace(/\.+$/, '');
 const n = (x: number) => x.toLocaleString('en-US');
 
@@ -79,7 +82,12 @@ export function ReviewCheck({ code }: { code: string }) {
     })
       .then((r) => r.json())
       .then((d) =>
-        setState(d?.ok && Array.isArray(d.comparison?.board) ? { kind: 'ready', c: d.comparison } : { kind: 'fallback' }),
+        // Fewer than 4 businesses makes a leaderboard look broken ("#1 of 1"): use the general page.
+        setState(
+          d?.ok && Array.isArray(d.comparison?.board) && d.comparison.board.length >= MIN_BOARD
+            ? { kind: 'ready', c: d.comparison }
+            : { kind: 'fallback' },
+        ),
       )
       .catch(() => setState({ kind: 'fallback' }))
       .finally(() => clearTimeout(timer));
@@ -284,31 +292,24 @@ function Stat({ label, value, sub, highlight = false }: { label: string; value: 
   );
 }
 
+/** Same wording and icons as the homepage value props (lib/constants.ts). */
 function HowItWorks() {
-  const steps = [
-    { t: 'Finish the job, tap send', d: 'Nudgli texts your customer one quick question. About 10 seconds.' },
-    { t: 'They rate it with one reply', d: 'No app or login for them. Just a number from 1 to 5.' },
-    {
-      t: 'Happy customers get your Google link',
-      d: 'While the job is still fresh. If someone is unhappy, you hear right away and can make it right.',
-    },
-  ];
   return (
     <section className="mt-10" aria-labelledby="how-title">
       <h2 id="how-title" className="text-xl md:text-2xl font-bold text-navy">
-        How Nudgli closes the gap
+        How Nudgli gets you more and better reviews
       </h2>
-      <ol className="mt-4 grid gap-3 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <li key={s.t} className="rounded-2xl border border-gray-200 bg-white p-5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-mint text-sm font-bold text-teal">
-              {i + 1}
+      <ul className="mt-4 grid gap-3 md:grid-cols-2">
+        {VALUE_PROPOSITIONS.map((v) => (
+          <li key={v.title} className="rounded-2xl border border-gray-200 bg-white p-5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mint text-teal" aria-hidden="true">
+              <Icon name={v.icon} size={20} />
             </span>
-            <p className="mt-3 font-semibold text-navy">{s.t}</p>
-            <p className="mt-1 text-sm text-gray-600">{s.d}</p>
+            <p className="mt-3 font-semibold text-navy">{v.title}</p>
+            <p className="mt-1 text-sm text-gray-600 leading-relaxed">{v.description}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
