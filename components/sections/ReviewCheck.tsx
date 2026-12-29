@@ -24,6 +24,8 @@ interface Place {
   name: string;
   rating: number | null;
   reviews: number;
+  /** Town, only set when two listings share a name. */
+  area?: string;
 }
 interface BoardEntry extends Place {
   isYou: boolean;
@@ -185,6 +187,7 @@ export function ReviewCheck({ code }: { code: string }) {
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-navy">
                   {e.name}
+                  {e.area && <span className="font-normal text-gray-500"> · {e.area}</span>}
                   {e.isYou && (
                     <span className="ml-2 inline-block rounded-full bg-teal px-2 py-0.5 align-middle text-[11px] font-bold uppercase text-white">
                       You
