@@ -9,7 +9,7 @@ export default function TermsPage() {
       <h1 className="text-3xl font-bold text-navy mb-8">Terms of Service</h1>
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-navy [&_h2]:mt-8 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-navy [&_h3]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2">
         <p className="text-sm text-gray-500">
-          Effective Date: November 13, 2026 · Last updated: January 1, 2027
+          Effective Date: November 13, 2026 · Last updated: January 2, 2027
         </p>
 
         <p>
@@ -75,8 +75,10 @@ export default function TermsPage() {
         <h3>Review Shield subscription</h3>
         <ul>
           <li>Review Shield is available as its own monthly subscription. The current price is shown in the app before you buy.</li>
-          <li>Every new account gets a one-time 7-day free Review Shield trial. The trial does not require payment details and does not turn into a paid subscription on its own.</li>
-          <li>If you subscribe, during or after the trial, you are charged when you confirm the purchase, and your subscription starts immediately.</li>
+          <li>Review Shield may include a free trial (currently 7 days), offered through the Apple App Store. Starting the trial requires confirming the subscription with your Apple ID. Unless you cancel at least 24 hours before the trial ends, your Apple ID is charged the subscription price when the trial ends and the subscription renews automatically.</li>
+          <li>Apple allows one free trial per Apple ID. If you are not eligible for a trial, you are charged when you confirm the purchase.</li>
+          <li>We send a reminder shortly before your trial ends if you have notifications turned on. You can cancel anytime in your iPhone Settings under Apple ID, Subscriptions.</li>
+          <li>Review Shield is available monthly or yearly. Prices are shown in the app before you confirm.</li>
           <li>In earlier versions of the app, Review Shield is also included with the Growth and Pro plans described below.</li>
         </ul>
         <h3>SMS review request plans</h3>
