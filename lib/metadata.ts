@@ -63,7 +63,7 @@ export const privacyMetadata = createMetadata({
 
 export const termsMetadata = createMetadata({
   title: 'Terms of Service - Nudgli',
-  description: 'Read the Nudgli terms of service to understand the rules and guidelines for using our SMS review collection platform.',
+  description: 'Read the Nudgli terms of service to understand the rules for using Nudgli Review Shield and SMS review requests.',
   path: '/terms',
 });
 

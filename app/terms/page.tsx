@@ -9,7 +9,7 @@ export default function TermsPage() {
       <h1 className="text-3xl font-bold text-navy mb-8">Terms of Service</h1>
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-navy [&_h2]:mt-8 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-navy [&_h3]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2">
         <p className="text-sm text-gray-500">
-          Effective Date: November 13, 2026 · Last updated: December 13, 2026
+          Effective Date: November 13, 2026 · Last updated: January 1, 2027
         </p>
 
         <p>
@@ -41,8 +41,19 @@ export default function TermsPage() {
 
         <h2>3. Description of Service</h2>
         <p>
-          Nudgli is an SMS-based review collection platform for service businesses. The Service allows you to:
+          Nudgli helps local service businesses protect and grow their Google reviews. Depending on your
+          version of the app and your plan, the Service includes one or both of the following:
         </p>
+        <h3>Review Shield</h3>
+        <ul>
+          <li>Watches the Google Business Profile listing you choose and alerts you to new reviews.</li>
+          <li>Uses AI to flag reviews that may break Google&apos;s content policies, and explains why.</li>
+          <li>Guides you through reporting a review to Google and, if Google keeps it, through appealing.</li>
+          <li>Drafts replies to reviews that you can edit, then copy to Google or, if you connect your Google account, post to Google from the app.</li>
+          <li>Keeps a history of the reviews you acted on and their outcomes.</li>
+        </ul>
+        <h3>SMS review requests</h3>
+        <p>Available on the Starter, Growth, and Pro plans. SMS review requests allow you to:</p>
         <ul>
           <li>Send SMS review requests to your customers from a dedicated phone number assigned to your business.</li>
           <li>Collect customer satisfaction ratings and feedback through SMS.</li>
@@ -54,21 +65,32 @@ export default function TermsPage() {
           <li>Track review activity, response rates, and business growth through a dashboard.</li>
         </ul>
         <p>
-          As part of onboarding, Nudgli provisions a dedicated phone number for your business and registers
+          To use SMS review requests, Nudgli provisions a dedicated phone number for your business and registers
           it for SMS messaging compliance. Messaging capabilities are activated once your registration is
           approved, which typically takes a few minutes to a few hours. You may continue using all other
           features of the app while registration is pending.
         </p>
 
         <h2>4. Subscriptions and Payment</h2>
+        <h3>Review Shield subscription</h3>
         <ul>
-          <li>The Service offers a free tier (account access only, with no SMS review requests) and three paid subscription plans (Starter, Growth, Pro) that include SMS review requests. Review Shield is included with the Growth and Pro plans.</li>
-          <li>All paid plans include a 7-day free trial. Users will not be charged during the trial period. SMS messaging is not available during the free trial; it activates upon the first payment.</li>
+          <li>Review Shield is available as its own monthly subscription. The current price is shown in the app before you buy.</li>
+          <li>Every new account gets a one-time 7-day free Review Shield trial. The trial does not require payment details and does not turn into a paid subscription on its own.</li>
+          <li>If you subscribe, during or after the trial, you are charged when you confirm the purchase, and your subscription starts immediately.</li>
+          <li>In earlier versions of the app, Review Shield is also included with the Growth and Pro plans described below.</li>
+        </ul>
+        <h3>SMS review request plans</h3>
+        <ul>
+          <li>The SMS review request plans are Starter, Growth, and Pro. Each plan includes a monthly SMS quota. Messages beyond your quota will not be sent until the next billing cycle or an upgrade.</li>
+          <li>Paid SMS plans include a 7-day free trial. You will not be charged during the trial period. SMS messaging is not available during the free trial; it activates upon the first payment.</li>
+          <li>If you cancel an SMS plan, your account reverts to free account access at the end of the current billing period.</li>
+        </ul>
+        <h3>All subscriptions</h3>
+        <ul>
           <li>Subscriptions auto-renew monthly unless cancelled at least 24 hours before the end of the current billing period.</li>
-          <li>Payment is charged to the user&apos;s Apple ID account at confirmation of purchase.</li>
-          <li>Each plan includes a monthly SMS quota. Messages beyond your quota will not be sent until the next billing cycle or an upgrade.</li>
+          <li>Payment is charged to your Apple ID account at confirmation of purchase.</li>
           <li>Prices are subject to change. We will provide notice of price changes in advance.</li>
-          <li>You may cancel your subscription at any time through your Apple ID account settings. Cancellation takes effect at the end of the current billing period, at which point your account reverts to the free tier.</li>
+          <li>You may cancel your subscription at any time through your Apple ID account settings. Cancellation takes effect at the end of the current billing period.</li>
           <li>Refunds are handled by Apple in accordance with their refund policies.</li>
           <li>No credit card information is collected or stored by Nudgli.</li>
         </ul>
@@ -76,7 +98,11 @@ export default function TermsPage() {
         <h2>5. Acceptable Use</h2>
         <p>You agree to use the Service only for lawful purposes. Specifically, you agree that you will:</p>
         <ul>
-          <li>Obtain proper consent from each customer before sending them an SMS through the Service.</li>
+          <li>Only connect or monitor a Google Business Profile listing for a business you own or are authorized to manage.</li>
+          <li>Only report reviews to Google that you genuinely believe break Google&apos;s policies, and not use reporting to remove honest negative reviews.</li>
+          <li>Not post replies that are false, misleading, threatening, or that disclose a customer&apos;s private information.</li>
+          <li>Comply with the Federal Trade Commission&apos;s rule on consumer reviews and testimonials (16 CFR Part 465) and similar laws.</li>
+          <li>If you use SMS review requests, obtain proper consent from each customer before sending them an SMS through the Service.</li>
           <li>Comply with the Telephone Consumer Protection Act (TCPA) and all applicable federal, state, and local laws regarding SMS and telemarketing communications.</li>
           <li>Only send review requests to customers with whom you have an existing business relationship.</li>
           <li>Not use the Service to send unsolicited messages, spam, or messages to purchased contact lists.</li>
@@ -87,7 +113,7 @@ export default function TermsPage() {
           <li>Not use the Service in any way that could damage, disable, or impair its operation.</li>
         </ul>
 
-        <h2>6. SMS Compliance and TCPA</h2>
+        <h2>6. SMS Compliance and TCPA (SMS review requests only)</h2>
         <p>
           Nudgli sends SMS messages to your customers on your behalf. You acknowledge and agree that:
         </p>
@@ -101,8 +127,8 @@ export default function TermsPage() {
           <li>Mobile information and messaging consent collected by Nudgli will not be shared with third parties or affiliates for marketing or promotional purposes. Message and data rates may apply.</li>
         </ul>
 
-        <h2>7. SMS Messaging and Business Responsibilities</h2>
-        <p>By registering a business on Nudgli, you agree to the following:</p>
+        <h2>7. SMS Messaging and Business Responsibilities (SMS review requests only)</h2>
+        <p>By registering a business for SMS review requests, you agree to the following:</p>
         <ul>
           <li><strong>Verification:</strong> You consent to receive a one-time verification text from our messaging provider (Twilio) at the mobile number you provide. You must reply to this message to activate messaging. The mobile number must be a number you own and control.</li>
           <li><strong>Customer consent (including follow-ups):</strong> You are solely responsible for obtaining consent from your own customers before sending them any message through Nudgli. You represent that you have a prior relationship with each customer you contact and that you have obtained their permission to be contacted by SMS. This responsibility applies to every message you send, including follow-up review requests, re-engagement messages, and reminders sent on a recurring cadence. Nudgli&apos;s follow-up and re-engagement features are tools to help you contact customers who have already consented; enabling them does not create or substitute for that consent.</li>
@@ -111,7 +137,7 @@ export default function TermsPage() {
           <li><strong>Opt-out handling:</strong> Recipients may reply STOP to opt out. Nudgli honors opt-out requests automatically, and you agree not to circumvent them.</li>
         </ul>
 
-        <h2>8. Customer Data</h2>
+        <h2>8. Customer Data (SMS review requests only)</h2>
         <ul>
           <li>You retain ownership of the customer data (phone numbers, names) that you input into the Service.</li>
           <li>You grant us a limited license to use this data solely to operate the Service on your behalf (sending messages, displaying responses, generating analytics).</li>
@@ -148,21 +174,21 @@ export default function TermsPage() {
         <p>The Service integrates with or relies on the following third-party services:</p>
         <ul>
           <li><strong>Apple App Store:</strong> For subscription billing and app distribution. Subject to Apple&apos;s Terms of Service.</li>
-          <li><strong>Google Business Profile:</strong> For directing customers to leave reviews and for pulling publicly available review data via the Google Places API. Subject to Google&apos;s Terms of Service.</li>
-          <li><strong>Twilio:</strong> For phone number provisioning, SMS registration, and message delivery. Your business information is shared with Twilio for compliance registration. We use commercially reasonable efforts to ensure delivery but cannot guarantee it.</li>
-          <li><strong>Anthropic (Claude AI):</strong> For analyzing Google reviews for potential policy violations and generating response suggestions. Only publicly available review data is shared with Anthropic.</li>
+          <li><strong>Google:</strong> Review Shield reads publicly available review data about your listing through the Google Places API. If you choose to connect your Google account, Review Shield also uses the Google Business Profile APIs to read your reviews and post the replies you approve. Google features are subject to the <a href="https://maps.google.com/help/terms_maps/" className="text-teal hover:underline">Google Maps Terms of Service</a> and the <a href="https://policies.google.com/privacy" className="text-teal hover:underline">Google Privacy Policy</a>. See our <a href="/privacy" className="text-teal hover:underline">Privacy Policy</a> for how we handle Google user data.</li>
+          <li><strong>Twilio (SMS review requests only):</strong> For phone number provisioning, SMS registration, and message delivery. Your business information is shared with Twilio for compliance registration. We use commercially reasonable efforts to ensure delivery but cannot guarantee it.</li>
+          <li><strong>Anthropic (Claude AI):</strong> For analyzing Google reviews for potential policy violations and drafting reply suggestions. Review content and your business name are shared with Anthropic for this purpose.</li>
+          <li><strong>RevenueCat:</strong> For confirming your App Store subscription status.</li>
         </ul>
 
         <h2>11. Review Shield</h2>
-        <p>Review Shield is an AI-powered review monitoring feature available to Growth and Pro subscribers. Every new account also receives a one-time 7-day free Review Shield trial. By using Review Shield, you acknowledge and agree that:</p>
+        <p>By using Review Shield, you acknowledge and agree that:</p>
         <ul>
-          <li>Review Shield analyzes publicly available Google reviews for potential policy violations. It does not guarantee the removal of any review.</li>
-          <li>AI-generated analysis and response suggestions are provided as guidance only. You are solely responsible for any actions you take, including reporting reviews to Google or posting public responses.</li>
-          <li>You will only report reviews to Google that you genuinely believe violate Google&apos;s review policies. Abuse of reporting mechanisms may violate Google&apos;s Terms of Service.</li>
-          <li>Response suggestions generated by AI are drafts. You are responsible for reviewing and editing any response before posting it publicly.</li>
-          <li>Review data is stored for 30 days and then automatically deleted.</li>
-          <li>Nudgli does not access your Google account. It only reads publicly available review data via the Google Places API using your Google Review URL.</li>
-          <li>Review Shield is not available on the Starter plan. Starter users can see the feature but must upgrade to access it.</li>
+          <li><strong>Google decides.</strong> Only Google can remove a review. Nudgli does not remove reviews, does not report reviews on your behalf, and does not guarantee that any review will be removed. Reports and appeals are submitted by you through Google&apos;s own tools.</li>
+          <li><strong>AI is guidance.</strong> AI flags and explanations can be wrong. They are not legal advice. You decide whether to report a review, reply, or leave it as is.</li>
+          <li><strong>You approve every reply.</strong> Drafted replies are suggestions. You are responsible for reviewing and editing any reply before it is posted. Nudgli never posts a reply without your action.</li>
+          <li><strong>Coverage depends on Google.</strong> Without a connected Google account, Google&apos;s public data shows only a limited number of recent reviews, so Review Shield may not see every review. Check timing depends on Google&apos;s services and is not guaranteed.</li>
+          <li><strong>Connecting Google is optional.</strong> If you connect, you authorize Nudgli to read your Business Profile reviews and to post the replies you approve. You can disconnect at any time in Settings.</li>
+          <li><strong>Retention.</strong> Review content is deleted no later than 30 days after we last retrieved it, as described in our Privacy Policy.</li>
         </ul>
         <p>
           We are not responsible for the availability, accuracy, or practices of third-party services.
@@ -174,6 +200,7 @@ export default function TermsPage() {
           <li>We strive to maintain high availability but do not guarantee uninterrupted access to the Service.</li>
           <li>We may perform maintenance, updates, or modifications that temporarily affect availability.</li>
           <li>SMS delivery depends on carrier networks and is not guaranteed for every message.</li>
+          <li>Review Shield depends on Google&apos;s services, which may change, limit, or stop the data available to us.</li>
           <li>We reserve the right to modify, suspend, or discontinue any feature of the Service at any time with reasonable notice.</li>
         </ul>
 
@@ -196,6 +223,7 @@ export default function TermsPage() {
           <li>The Service will be uninterrupted, error-free, or secure.</li>
           <li>All SMS messages will be delivered successfully.</li>
           <li>The Service will result in increased reviews or business growth.</li>
+          <li>Any review will be flagged correctly, or removed by Google.</li>
           <li>Customer responses or reviews will be accurate or favorable.</li>
         </ul>
 
@@ -222,6 +250,7 @@ export default function TermsPage() {
           <li>Your violation of these Terms.</li>
           <li>Your violation of any law or regulation, including TCPA.</li>
           <li>SMS messages sent through your account.</li>
+          <li>Reviews you report and replies you post through the Service.</li>
           <li>Any dispute between you and your customers.</li>
         </ul>
 
