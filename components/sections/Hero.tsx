@@ -5,12 +5,12 @@ import { APP_STORE_URL } from "@/lib/constants";
 
 const HERO_STEPS = [
   {
-    title: "Spot reviews that break Google's rules",
+    title: "Catch the bad reviews that break the rules",
     description:
-      "Nudgli checks every new review for fake engagement, spam, conflicts of interest, harassment and other things Google doesn't allow, and tells you why.",
+      "Every new negative review is checked for fake engagement, spam, competitor attacks, harassment and other things Google doesn't allow. You see which rule it breaks and why.",
   },
   {
-    title: "Report them the right way",
+    title: "Report them for removal",
     description:
       "Step-by-step help through Google's own reporting tool. Nudgli keeps track of every report and tells you what Google decides.",
   },
@@ -40,7 +40,7 @@ export function Hero() {
           </AnimateOnScroll>
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
             <p className="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed mx-auto lg:mx-0">
-              Nudgli finds the reviews on your Google page that may break Google&apos;s rules and walks you through reporting them. For everything else, it helps you reply and bring in more good reviews.
+              Fake 1-stars, competitor attacks, abusive rants, reviews from people who were never your customer. Nudgli finds the negative reviews that may break Google&apos;s rules and walks you through getting them taken down. For the rest, it helps you reply and bring in more good reviews.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
               <a
@@ -59,10 +59,7 @@ export function Hero() {
               </a>
             </div>
             <p className="mt-3 text-sm text-gray-500">
-              Your first check is free. Then $4.99/month after a 7-day free trial. iPhone, US.
-            </p>
-            <p className="mt-1 text-xs text-gray-400">
-              Google makes the final decision on every report. Nudgli can&apos;t guarantee a removal.
+              Your first check is free. Then $4.99/month after a 7-day free trial.
             </p>
             <ol className="mt-8 max-w-xl text-left mx-auto lg:mx-0 divide-y divide-gray-200 border-t border-gray-200">
               {HERO_STEPS.map((step, i) => (
