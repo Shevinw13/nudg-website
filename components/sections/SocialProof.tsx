@@ -1,7 +1,5 @@
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { Icon } from "@/components/ui/Icon";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { INDUSTRIES } from "@/lib/constants";
 
 const STATS = [
   { number: "97%", text: "of consumers read online reviews before choosing a local business" },
@@ -14,7 +12,7 @@ export function SocialProof() {
     <SectionWrapper id="social-proof" background="white">
       {/* Research-backed stats */}
       <AnimateOnScroll animation="fade-slide-up">
-        <div className="mb-16">
+        <div>
           <h2 className="text-3xl md:text-4xl font-bold text-navy text-center mb-4">
             Bad reviews cost you calls.
           </h2>
@@ -36,41 +34,6 @@ export function SocialProof() {
               ;{" "}
               <a href="https://blog.google/products/maps/google-business-profiles-ai-fake-reviews/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-teal">Google 2024 Trust &amp; Safety reporting</a>.
             </p>
-          </div>
-        </div>
-      </AnimateOnScroll>
-
-      {/* Industries */}
-      <AnimateOnScroll animation="fade-slide-up">
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy mb-2">
-            Built for businesses that run on reputation.
-          </h2>
-          <p className="text-gray-500 mb-10 text-sm">If your next customer checks Google before they call, book or walk in, Nudgli is for you.</p>
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-8">
-            {INDUSTRIES.map((industry) => (
-              <div
-                key={industry.name}
-                className="flex flex-col items-center gap-2 text-center w-28"
-              >
-                <div className="w-14 h-14 rounded-xl bg-mint flex items-center justify-center">
-                  <Icon
-                    name={industry.icon}
-                    size={28}
-                    className="text-teal"
-                    ariaHidden
-                  />
-                </div>
-                <span className="text-sm font-medium text-navy">
-                  {industry.name}
-                </span>
-                {industry.detail && (
-                  <span className="text-xs text-gray-500 -mt-1 max-w-[12rem]">
-                    {industry.detail}
-                  </span>
-                )}
-              </div>
-            ))}
           </div>
         </div>
       </AnimateOnScroll>
