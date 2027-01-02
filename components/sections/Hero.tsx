@@ -9,7 +9,7 @@ const HERO_STEPS = [
     description: "The Nudgli Review Score checks every negative review against Google's rules and tells you which ones are worth reporting.",
   },
   {
-    title: "We build the report. You tap submit.",
+    title: "You report them in seconds",
     description: "The rule it breaks, the reason to pick, the exact steps. Then we track it until Google decides.",
   },
   {
@@ -31,7 +31,7 @@ export function Hero() {
           </AnimateOnScroll>
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
             <p className="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed mx-auto lg:mx-0">
-              Nudgli finds the negative Google reviews that break Google&apos;s rules and builds the report to get them taken down. Then it helps you collect new 5-star reviews, so you move up Google Maps.
+              Nudgli finds the negative Google reviews that break Google&apos;s rules and builds the report to get them taken down. Then it helps you collect new 5-star reviews, so you move up on Google.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
               <a
