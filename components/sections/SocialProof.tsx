@@ -5,19 +5,22 @@ import { INDUSTRIES } from "@/lib/constants";
 
 const STATS = [
   {
-    number: "97%",
-    text: "of people read reviews before choosing a local business",
-    source: "Source: BrightLocal Local Consumer Review Survey, 2026",
+    number: "68%",
+    text: "will only use a business rated 4 stars or higher, up from 55% a year earlier",
+    source: "BrightLocal Local Consumer Review Survey, 2026",
+    href: "https://www.brightlocal.com/research/local-consumer-review-survey/",
   },
   {
-    number: "47%",
-    text: "won't even consider a business with fewer than 20 reviews",
-    source: "Source: BrightLocal Local Consumer Review Survey, 2026",
+    number: "89%",
+    text: "expect business owners to respond to reviews, and 50% are put off by generic, templated replies",
+    source: "BrightLocal Local Consumer Review Survey, 2026",
+    href: "https://www.brightlocal.com/research/local-consumer-review-survey/",
   },
   {
-    number: "Up to 9%",
-    text: "more sales for every extra star on your rating",
-    source: "Source: Harvard Business School study of Yelp ratings and restaurant revenue (Luca, 2011)",
+    number: "240M+",
+    text: "policy-violating reviews blocked or removed by Google in 2024. Google does take down reviews that break its rules.",
+    source: "Google, April 2025",
+    href: "https://blog.google/products/maps/google-business-profiles-ai-fake-reviews/",
   },
 ];
 export function SocialProof() {
@@ -27,17 +30,17 @@ export function SocialProof() {
       <AnimateOnScroll animation="fade-slide-up">
         <div className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-navy text-center mb-4">
-            Why reviews matter
+            Your Google rating wins or loses the call.
           </h2>
           <p className="text-gray-500 text-center mb-10 max-w-2xl mx-auto">
-            Most people check reviews before they call. The numbers show how much it matters.
+            97% of people read reviews before choosing a local business. Here&apos;s what they look for.
           </p>
           <div className="rounded-3xl bg-navy text-white px-6 py-10 md:px-10 md:py-12 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-white/15">
             {STATS.map((stat) => (
               <div key={stat.number} className="text-center md:px-8">
                 <p className="text-5xl md:text-6xl font-bold text-teal mb-3 tracking-tight">{stat.number}</p>
                 <p className="text-base md:text-lg font-medium leading-snug">{stat.text}</p>
-                <p className="text-xs text-gray-300 mt-3 leading-relaxed">{stat.source}</p>
+                <p className="text-xs text-gray-300 mt-3 leading-relaxed">Source: <a href={stat.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-teal">{stat.source}</a></p>
               </div>
             ))}
           </div>
@@ -50,12 +53,12 @@ export function SocialProof() {
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-2">
             Built for businesses that run on reputation.
           </h2>
-          <p className="text-gray-500 mb-10 text-sm">Especially service pros, but any business that depends on reviews.</p>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-8">
+          <p className="text-gray-500 mb-10 text-sm">If your next customer checks Google before they call, book or walk in, Nudgli is for you.</p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-8">
             {INDUSTRIES.map((industry) => (
               <div
                 key={industry.name}
-                className="flex flex-col items-center gap-2 text-center w-32"
+                className="flex flex-col items-center gap-2 text-center w-28"
               >
                 <div className="w-14 h-14 rounded-xl bg-mint flex items-center justify-center">
                   <Icon

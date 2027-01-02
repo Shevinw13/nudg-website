@@ -14,7 +14,7 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between h-16">
         <Link href="/" aria-label="Nudgli - Back to home" className="flex items-center gap-2">
-          <img src="/images/applogo.png" alt="" width={32} height={32} className="rounded-lg" aria-hidden="true" />
+          <img src="/images/nudgli-logo.png" alt="" width={32} height={32} className="rounded-lg" aria-hidden="true" />
           <span className="font-bold text-xl text-navy tracking-tight">nudgli</span>
         </Link>
         <div className="hidden md:flex items-center gap-6">

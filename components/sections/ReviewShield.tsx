@@ -6,23 +6,23 @@ import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 const SHIELD_FEATURES = [
   {
     icon: "shield",
-    title: "Checks Every Day",
-    description: "Checks your Google page once a day, so you don't have to keep looking.",
+    title: "Checks every new review",
+    description: "Nudgli watches your Google page and checks each new review as it comes in. You get an alert when one needs you.",
   },
   {
     icon: "alert-circle",
-    title: "Spots Fake and Unfair Reviews",
-    description: "Shows which Google rule a review may break, like spam, fake reviews or harassment, and why.",
+    title: "Spots reviews that may break the rules",
+    description: "Fake engagement, spam, conflicts of interest, harassment, off-topic rants, impersonation and misinformation. You see the rule, the reason and the exact words.",
   },
   {
     icon: "star",
-    title: "Help Reporting It",
-    description: "Step-by-step help to report the review to Google, including what to flag and why it may qualify for removal.",
+    title: "Help reporting it to Google",
+    description: "Clear steps through Google's own review tool, including which reason to pick.",
   },
   {
-    icon: "reply",
-    title: "Reply Drafts",
-    description: "For fair negative reviews, get a polite, professional reply ready to copy and paste.",
+    icon: "check",
+    title: "Tracks what Google decides",
+    description: "Every report is tracked. If the review comes down, you'll know. If Google keeps it, Nudgli shows you when you can appeal.",
   },
 ];
 
@@ -33,13 +33,13 @@ export function ReviewShield() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 mb-6">
             <Icon name="shield" size={16} className="text-teal" ariaHidden />
-            <span className="text-sm font-medium text-white">7-day free trial · Included with Growth &amp; Pro</span>
+            <span className="text-sm font-medium text-white">Included in every plan · 7-day free trial</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Fake or unfair reviews don&apos;t have to stick.
+            Not every review plays by the rules.
           </h2>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Review Shield checks your Google page every day. Spot a fake or unfair 1-star, and it walks you through reporting it to Google.
+            Fake, spammy and abusive reviews can drag your rating down. Review Shield finds the ones that may break Google&apos;s rules and gives you a clear path to report them.
           </p>
         </div>
       </AnimateOnScroll>
@@ -49,8 +49,8 @@ export function ReviewShield() {
         <AnimateOnScroll animation="slide-up" delay={100}>
           <div className="flex justify-center">
             <PhoneMockup
-              imageSrc="/images/mockups/app-review-shield.png"
-              imageAlt="Nudgli Review Shield tab showing 20 reviews analyzed, 4 potential violations detected including fake engagement and spam with confidence scores"
+              imageSrc="/images/app2/flagged-review.png"
+              imageAlt="A flagged review in Nudgli: Never used this company. Category fake engagement, 95% confidence, with the reason, the evidence, Google's policy and a Report to Google button."
               className="w-[280px] md:w-[320px]"
             />
           </div>
@@ -73,6 +73,10 @@ export function ReviewShield() {
           ))}
         </div>
       </div>
+      <p className="text-center text-sm text-gray-300 mt-12 max-w-2xl mx-auto">
+        Google makes the final decision, and most negative reviews are from real customers. Nudgli never promises a removal. For genuine complaints, it helps you reply instead.
+      </p>
+      <p className="text-center text-xs text-gray-400 mt-2">Example business and reviews.</p>
     </SectionWrapper>
   );
 }

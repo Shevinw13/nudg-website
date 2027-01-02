@@ -4,7 +4,7 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Icon } from "@/components/ui/Icon";
 
-// Comic-style How It Works. Demo data only; message text mirrors what the app actually sends.
+// Comic-style How It Works. Example data; wording mirrors what the app shows.
 
 const HALFTONE: CSSProperties = {
   backgroundImage: "radial-gradient(rgba(11,29,58,0.12) 1.2px, transparent 1.2px)",
@@ -83,63 +83,58 @@ function PanelText({ title, children }: { title: string; children: ReactNode }) 
 
 const PHONE_STEPS: { title: string; description: string; burst: string; burstColor?: string; visual: ReactNode }[] = [
   {
-    title: "They reply with a rating",
-    description: "Your customer rates you 1 to 5 by text. No app or link needed. Every answer comes into your Nudgli inbox.",
-    burst: "BZZT!",
-    visual: (
-      <>
-        <Bubble from="business">
-          Hi Jane, thanks for trusting Mitchell Plumbing with your recent job. How would you rate your experience? Just reply with a number.
-        </Bubble>
-        <Bubble from="customer">5</Bubble>
-        <Bubble from="business">Thanks so much — that really means a lot to us!</Bubble>
-      </>
-    ),
-  },
-  {
-    title: "If they're thrilled, send your Google link",
-    description: "You get an alert with every rating. If someone is thrilled, send them your Google review link while the job is fresh.",
-    burst: "DING!",
-    burstColor: "#5EEAD4",
+    title: "Nudgli flags what breaks the rules",
+    description: "Every new review is checked against Google's rules. If one may break them, you get an alert with the rule and the reason.",
+    burst: "FLAGGED!",
+    burstColor: "#FCA5A5",
     visual: (
       <>
         <div className="bg-white rounded-xl border-2 border-navy p-3">
           <div className="flex items-center justify-between">
-            <p className="text-[10px] font-bold text-navy">Nudgli</p>
-            <p className="text-[10px] text-gray-400">now</p>
+            <p className="text-[11px] font-bold text-navy">Dana W.</p>
+            <p className="text-[10px] text-amber-500">★☆☆☆☆</p>
           </div>
-          <p className="text-xs text-navy mt-1">
-            Jane rated you <span className="text-amber-400">★★★★★</span>
-          </p>
+          <p className="text-[11px] text-gray-600 mt-1">&ldquo;Never used this company. My neighbor said they overcharged her&hellip;&rdquo;</p>
         </div>
-        <div className="rounded-lg bg-teal border-2 border-navy text-white text-xs font-bold text-center py-2">Send Google Link</div>
-        <Bubble from="business">If you&apos;d like to leave us a Google review, it means the world: g.page/r/…</Bubble>
+        <div className="bg-red-50 rounded-xl border-2 border-red-300 p-3">
+          <p className="text-[10px] font-bold text-red-600 uppercase tracking-wide">May break Google&apos;s rules</p>
+          <p className="text-xs font-bold text-navy mt-0.5">Fake engagement · 95% confidence</p>
+          <p className="text-[10px] text-gray-600 mt-0.5">The reviewer says they never used the business.</p>
+        </div>
       </>
     ),
   },
   {
-    title: "See problems the same day",
-    description: "If someone isn't happy, you see it right away and can call them while you can still fix it.",
-    burst: "FIX IT!",
-    burstColor: "#FCA5A5",
+    title: "Report it through Google",
+    description: "Follow the steps in Google's own review tool. Nudgli tracks the report and tells you if the review comes down.",
+    burst: "REPORT!",
+    burstColor: "#5EEAD4",
     visual: (
       <>
-        <Bubble from="customer">2</Bubble>
-        <Bubble from="business">We&apos;re sorry to hear that. Would you mind sharing what went wrong so we can do better?</Bubble>
-        <div className="bg-white rounded-xl border-2 border-amber-400 p-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold text-amber-600">Needs attention</p>
-            <p className="text-xs text-navy">&ldquo;Showed up late&rdquo;</p>
+        {["Open Google's review tool", "Pick your business", "Find the review, tap Report", "Choose \u201cFake engagement\u201d"].map((t, i) => (
+          <div key={t} className="flex items-center gap-2 bg-white rounded-lg border-2 border-navy px-2 py-1.5">
+            <span className="w-5 h-5 rounded-full bg-teal text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
+            <span className="text-[11px] text-navy">{t}</span>
           </div>
-          <span className="rounded-full bg-mint border-2 border-navy text-navy text-[10px] font-bold px-3 py-0.5">Call</span>
-        </div>
+        ))}
+        <div className="rounded-lg bg-mint border-2 border-navy text-navy text-[11px] font-bold text-center py-1.5">Waiting on Google&apos;s decision</div>
+      </>
+    ),
+  },
+  {
+    title: "Reply to the rest",
+    description: "Most bad reviews are real. For those, Nudgli writes a calm reply to what the customer actually said. Edit it, then post.",
+    burst: "REPLY!",
+    visual: (
+      <>
+        <Bubble from="customer">Tech showed up two hours late and never called. He did fix the leak, though.</Bubble>
+        <Bubble from="business">Hi Tom, sorry you had to wait two hours and didn&apos;t hear from us. That&apos;s on us. Please call us so we can make this right.</Bubble>
+        <div className="rounded-lg bg-teal border-2 border-navy text-white text-[11px] font-bold text-center py-1.5">Post reply to Google</div>
       </>
     ),
   },
 ];
 
-export const STORY_VIDEO_LABEL =
-  "50-second video: a plumber loses calls to a competitor with more reviews. With Nudgli he texts each customer after the job and sends his Google review link with one tap. If a customer is unhappy, he hears about it right away. Review Shield helps him report an unfair review to Google, and his rating climbs until customers call him.";
 
 export function HowItWorks() {
   return (
@@ -150,7 +145,7 @@ export function HowItWorks() {
             How It Works
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">
-            You do great work. Your happy customers forget to post. Nudgli asks for you, in about 10 seconds.
+            Getting an unfair review taken down shouldn&apos;t be a guessing game. Here&apos;s what happens after you download Nudgli.
           </p>
         </div>
       </AnimateOnScroll>
@@ -164,15 +159,15 @@ export function HowItWorks() {
               <div className="relative rounded-xl overflow-hidden border-[2.5px] border-navy max-w-[320px] mx-auto -rotate-1">
                 <Image
                   src="/images/comic/job-done.png"
-                  alt="Illustration of a service pro shaking hands with a happy customer after finishing a job"
+                  alt="Illustration of a business owner with a customer after finishing a job"
                   width={270}
                   height={184}
                   className="w-full h-auto"
                 />
-                <Speech className="top-2 right-2" tail="right">Wow, great work!</Speech>
+                <Speech className="top-2 right-2" tail="right">1 new review</Speech>
               </div>
               <div className="mt-4">
-                <PanelText title="Finish the job">Do great work, exactly like you already do. Your customer is happy.</PanelText>
+                <PanelText title="Do great work">Most of your customers are happy. But one fake or unfair review can send the next caller to a competitor.</PanelText>
               </div>
             </div>
           </AnimateOnScroll>
@@ -180,27 +175,27 @@ export function HowItWorks() {
           <AnimateOnScroll animation="fade-slide-up" delay={100} className="h-full">
             <div className={`${PANEL} h-full p-4`}>
               <Caption step={2} />
-              <Burst text="10 SEC!" className="-top-8 -right-2 md:-right-5" />
+              <Burst text="1 MIN!" className="-top-8 -right-2 md:-right-5" />
               <div className="relative max-w-[320px] mx-auto rotate-1">
                 <div className="rounded-xl overflow-hidden border-[2.5px] border-navy">
                   <Image
                     src="/images/comic/in-truck.png"
-                    alt="Illustration of a service pro in his truck sending a review request from his phone"
+                    alt="Illustration of a business owner using the Nudgli app on his phone"
                     width={258}
                     height={180}
                     className="w-full h-auto"
                   />
                 </div>
                 <div className="absolute -bottom-4 -right-3 w-36 bg-white rounded-xl border-[2.5px] border-navy shadow-[3px_3px_0_0_#0B1D3A] p-2 space-y-1 rotate-3">
-                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wide">Review request</p>
-                  <p className="text-[11px] font-bold text-navy">Jane Smith</p>
-                  <p className="text-[10px] text-gray-500">(555) 123-4567</p>
-                  <div className="rounded-md bg-teal text-white text-[10px] font-bold text-center py-1">Send</div>
+                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wide">Connect</p>
+                  <p className="text-[11px] font-bold text-navy">Summit Plumbing</p>
+                  <p className="text-[10px] text-gray-500">Google Business Profile</p>
+                  <div className="rounded-md bg-teal text-white text-[10px] font-bold text-center py-1">Sign in with Google</div>
                 </div>
               </div>
               <div className="mt-6">
-                <PanelText title="Ask for the review with one text">
-                  After a job, type in the customer&apos;s name and number. They get a text from your business asking how you did, 1 to 5. That&apos;s about 10 seconds of your time.
+                <PanelText title="Sign in with Google">
+                  Sign in with the Google account that manages your Business Profile. Nudgli checks your reviews right away, and your first check is free.
                 </PanelText>
               </div>
             </div>

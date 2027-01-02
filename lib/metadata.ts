@@ -29,7 +29,7 @@ export function createMetadata({
           url: `${BASE_URL}/images/og-image.png`,
           width: 1200,
           height: 630,
-          alt: 'Nudgli - More 5-star reviews with one tap',
+          alt: 'Nudgli - Bad Google review? See if you can get it removed',
         },
       ],
       type: 'website',
@@ -44,8 +44,8 @@ export function createMetadata({
 }
 
 export const homeMetadata = createMetadata({
-  title: 'Get More Google Reviews by Text | Nudgli',
-  description: 'Get more Google reviews with one text, keep every customer in one simple list, and get help with unfair reviews. Built for service businesses.',
+  title: 'Bad Google Review? See If You Can Get It Removed | Nudgli',
+  description: 'Nudgli finds Google reviews that may break Google\'s rules, walks you through reporting them, drafts a personal reply for every review and helps you get more. First check free, then $4.99/month.',
   path: '',
 });
 

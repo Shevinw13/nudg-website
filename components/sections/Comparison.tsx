@@ -2,19 +2,21 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
 const OLD_WAY = [
-  "Ask in person, which feels awkward",
-  "Most people say \"sure,\" then never do it",
-  "Unhappy customers go straight to Google, and you never hear why",
-  "Only about 1 in 20 customers leave a review on their own",
-  "Customers call the competitor with more reviews",
+  "Check Google yourself and hope you notice new reviews",
+  "Read Google's policy pages and guess whether a review qualifies",
+  "Hunt for where and how to report it",
+  "Lose track of what you reported and what Google decided",
+  "Write every reply from scratch, or skip them",
+  "Or pay a removal service, often $99 to $800 per review*",
 ];
 
 const NUDGLI_WAY = [
-  "One text, sent right after the job",
-  "Customers reply in seconds, right from their phone",
-  "You see every rating right away, then send your Google link with one tap",
-  "Every customer gets asked, so reviews don't depend on luck",
-  "Plans start at $19.99 a month, with a 7-day free trial",
+  "Every new review checked against Google's rules",
+  "See which rule a review may break, and why",
+  "Step-by-step help in Google's own reporting tool",
+  "Each report tracked, with Google's decision",
+  "A personal reply drafted for every review",
+  "$4.99 a month after a 7-day free trial",
 ];
 
 export function Comparison() {
@@ -22,10 +24,10 @@ export function Comparison() {
     <SectionWrapper id="comparison" background="gray">
       <AnimateOnScroll animation="fade-slide-up">
         <h2 className="text-3xl md:text-4xl font-bold text-navy text-center mb-4">
-          Stop leaving reviews to chance.
+          You don&apos;t have to figure out Google&apos;s review process alone.
         </h2>
         <p className="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
-          See what changes when you give customers the easiest possible way to share their experience.
+          Nudgli does the checking, the paperwork and the follow-up. Google still decides.
         </p>
       </AnimateOnScroll>
 
@@ -55,7 +57,7 @@ export function Comparison() {
         {/* The Old Way */}
         <AnimateOnScroll animation="fade-slide-up" delay={200}>
           <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 h-full">
-            <h3 className="text-xl font-bold text-gray-400 mb-6">The old way</h3>
+            <h3 className="text-xl font-bold text-gray-400 mb-6">On your own</h3>
             <ul className="space-y-4">
               {OLD_WAY.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
@@ -71,6 +73,11 @@ export function Comparison() {
           </div>
         </AnimateOnScroll>
       </div>
+      <p className="text-center text-xs text-gray-500 mt-8 max-w-2xl mx-auto">
+        *Per-review prices published by removal services, from a December 2026 survey of 36 companies (
+        <a href="https://seoshut.com/blog/remove-google-reviews/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">SEO Shut</a>
+        ). Reporting a review to Google yourself is free.
+      </p>
     </SectionWrapper>
   );
 }

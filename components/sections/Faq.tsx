@@ -3,32 +3,44 @@ import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
 const FAQS = [
   {
-    q: "Do my customers need an app?",
-    a: "No. Your customer gets a normal text message and replies with a number from 1 to 5. There's nothing to download and no link to open.",
+    q: "Can Nudgli get a bad Google review removed?",
+    a: "Nobody can promise that, and you should be wary of anyone who does. Only Google removes reviews, and only when they break its rules. Nudgli finds the reviews that may qualify, explains why, walks you through Google's own reporting tool, and tracks what Google decides.",
   },
   {
-    q: "Whose number do the texts come from?",
-    a: "Your own local business number. Nudgli registers a dedicated number for your business with the carriers, and texts are sent in your business's name. If a customer texts back, the message lands in your Nudgli inbox and you get a notification.",
+    q: "What kinds of reviews can be reported?",
+    a: "Reviews that break Google's rules: fake engagement (like someone who was never a customer), spam and ads, conflicts of interest such as a competitor or ex-employee, harassment and hate speech, off-topic rants, impersonation and misinformation. A harsh review from a real customer usually stays up. For those, Nudgli helps you write a calm, professional reply.",
   },
   {
-    q: "How long until I can start texting?",
-    a: "Usually 2–5 business days after your first payment. Carriers require every business that texts customers to be verified. You fill in your business details once, and we handle the registration and let you know the moment your number is ready.",
+    q: "How long does Google take to decide?",
+    a: "It varies, from a few days to a few weeks. Nudgli keeps track of each report, tells you if the review comes down, and shows you when you can appeal if Google keeps it.",
   },
   {
-    q: "What's included in the free trial?",
-    a: "Every plan starts with a 7-day free trial to explore the app and Review Shield: see your Google rating, check your reviews and get reply suggestions. Texting starts with your first payment, once your number is registered.",
+    q: "How do the AI replies work?",
+    a: "Nudgli reads the review and writes a reply to what that customer actually said. It checks your recent replies so each one sounds different. You can edit every word, and nothing posts until you tap.",
   },
   {
-    q: "Can Nudgli remove bad reviews?",
-    a: "Only Google can remove a review, and only when it breaks Google's rules, such as off-topic, abusive or conflict-of-interest reviews. Review Shield flags reviews that may qualify and walks you through reporting them to Google. For honest negative reviews, it helps you write a professional reply.",
+    q: "How do I connect my Google Business Profile?",
+    a: "Download the app and sign in with the Google account that manages your Business Profile. If someone else manages your listing, ask them to add you as a manager in Google first.",
   },
   {
-    q: "Who am I allowed to text?",
-    a: "Only customers you've actually served, who expect to hear from you, such as after a completed job or appointment. Every text includes a way to opt out, and anyone who replies STOP won't be texted again.",
+    q: "What does Nudgli do with my Google access?",
+    a: "It reads your reviews and posts the replies you approve. You can remove access anytime in your Google account, and deleting your Nudgli account removes it for you.",
   },
   {
-    q: "Can I bring in the customers I already have?",
-    a: "Yes. In the Customers tab, tap Import and pick people from your phone's contacts, or choose a spreadsheet (Excel or CSV) from your job software. Importing doesn't send any texts. You ask each customer for a review when you're ready.",
+    q: "Does Nudgli text my customers?",
+    a: "No. Get reviews opens a text from your own phone, or gives you a link and a QR code to share. Ask every customer the same way. Google doesn't allow asking only happy customers.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "Your first review check is free. After that it's $4.99 a month or $39.99 a year, with a 7-day free trial through the App Store. Cancel anytime in your Apple ID settings.",
+  },
+  {
+    q: "Does it work for my business?",
+    a: "If customers find you on Google, yes. Nudgli works for any business with a Google Business Profile: trades, cleaning, dental, salons, auto repair, fitness, professional services and more. It's for iPhone in the US.",
+  },
+  {
+    q: "Is Nudgli part of Google?",
+    a: "No. Nudgli is an independent app and isn't affiliated with or endorsed by Google. It uses Google's official Business Profile tools with your permission.",
   },
 ];
 

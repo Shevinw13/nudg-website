@@ -3,12 +3,12 @@ import { PricingCard } from "@/components/ui/PricingCard";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { PRICING_TIERS } from "@/lib/constants";
 
+// Categories, not named competitors: removal services and reputation suites
+// are what a visitor with a bad review is comparing us against.
 const PRICE_COMPARISON = [
-  { name: "Nudgli", price: "$19.99", highlight: true },
-  { name: "BrightLocal", price: "$39+", highlight: false },
-  { name: "NiceJob", price: "$95+", highlight: false },
-  { name: "GatherUp", price: "$99+", highlight: false },
-  { name: "Podium", price: "$399+", highlight: false },
+  { name: "Nudgli", price: "$4.99", unit: "per month", highlight: true },
+  { name: "Review software", price: "$75–$399", unit: "per month", highlight: false },
+  { name: "Removal services", price: "$99–$800", unit: "per review", highlight: false },
 ];
 
 export function Pricing() {
@@ -17,16 +17,16 @@ export function Pricing() {
       <div className="text-center mb-12">
         <AnimateOnScroll animation="fade-slide-up">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">
-            Simple, Transparent Pricing
+            One plan. Everything included.
           </h2>
           <p className="text-lg text-gray-600">
-            Start free for 7 days. Upgrade as you grow.
+            Your first check is free. Then try everything free for 7 days.
           </p>
         </AnimateOnScroll>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
-        {/* On mobile, Growth (highlighted) renders first via order classes */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-3xl mx-auto">
+        {/* On mobile, Yearly (highlighted) renders first via order classes */}
         {PRICING_TIERS.map((tier, index) => (
           <AnimateOnScroll
             key={tier.id}
@@ -49,11 +49,11 @@ export function Pricing() {
 
       {/* Price comparison strip */}
       <AnimateOnScroll animation="fade-slide-up">
-        <div className="max-w-5xl mx-auto mt-12 rounded-2xl bg-mint p-6 md:p-8">
+        <div className="max-w-4xl mx-auto mt-12 rounded-2xl bg-mint p-6 md:p-8">
           <p className="text-center text-lg font-bold text-navy mb-6">
-            Review tools don&apos;t have to cost hundreds a month.
+            Protecting your reviews shouldn&apos;t cost hundreds.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {PRICE_COMPARISON.map((item) => (
               <div
                 key={item.name}
@@ -65,20 +65,23 @@ export function Pricing() {
                   {item.name}
                 </p>
                 <p className="text-2xl font-bold mt-1">{item.price}</p>
-                <p className={`text-xs ${item.highlight ? "text-white/80" : "text-gray-400"}`}>per month</p>
+                <p className={`text-xs ${item.highlight ? "text-white/80" : "text-gray-400"}`}>{item.unit}</p>
               </div>
             ))}
           </div>
           <p className="text-center text-xs text-gray-500 mt-5">
-            Lowest published starting price for one location, from each company&apos;s pricing page as of November 2026. Prices may change and features differ.
+            Review software: published starting prices for one location, from about $75 to $399 a month (
+            <a href="https://www.feedback-guru.com/pricing-guides/review-management-software-pricing" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Feedback Guru, 2026</a>
+            ). Removal services: published per-review prices (
+            <a href="https://seoshut.com/blog/remove-google-reviews/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">SEO Shut, Dec 2026</a>
+            ). Prices change and features differ.
           </p>
         </div>
       </AnimateOnScroll>
 
-      <div className="text-center text-sm text-gray-500 mt-10 space-y-1">
-        <p>Every paid plan has a 7-day free trial. Review Shield is included with Growth and Pro. Texting starts after your first payment, once carriers verify your business (usually 2–5 business days).</p>
-        <p>Hit your monthly limit? You can upgrade anytime. Your limit resets each billing month.</p>
-        <p>Cancel anytime. Subscriptions are managed through the Apple App Store.</p>
+      <div className="text-center text-sm text-gray-500 mt-10 space-y-1 max-w-2xl mx-auto">
+        <p>The free trial starts when you subscribe in the App Store and renews at $4.99/month or $39.99/year unless you cancel at least 24 hours before it ends.</p>
+        <p>Cancel anytime in your Apple ID settings. Subscriptions are managed by Apple.</p>
       </div>
     </SectionWrapper>
   );
