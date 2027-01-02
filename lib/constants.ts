@@ -30,8 +30,8 @@ export const BRAND = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Products', href: '#products' },
   { label: 'Review Shield', href: '#review-shield' },
-  { label: 'Replies', href: '#replies' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ];
@@ -124,12 +124,10 @@ export const FEATURES: Feature[] = [
 // Nudgli 2.0: one plan, billed monthly or yearly through the App Store.
 // Must match App Store Connect exactly (com.nudgli.app.shield.monthly / .annual).
 const PLAN_FEATURES = [
-  'Review Shield: every new review checked against Google\'s rules',
-  'Step-by-step help reporting reviews to Google',
-  'Report tracking and Google\'s decision',
-  'A personal AI reply for every review',
-  'Get reviews: text, share, QR code and link',
-  'Trends for your rating, reviews and replies',
+  'Review Shield: bad reviews found, reports built, tracked to the end',
+  'Review Boost: text, QR code and share link for new reviews',
+  'Review Reply: a personal AI reply for every review',
+  'Review Pulse: rating, review and removal trends',
 ];
 export const PRICING_TIERS: PricingTier[] = [
   {
@@ -155,13 +153,13 @@ export const PRICING_TIERS: PricingTier[] = [
 
 export const INDUSTRIES: Industry[] = [
   { name: 'Home services & trades', icon: 'wrench' },
-  { name: 'Cleaning', icon: 'sparkles' },
-  { name: 'Dental & medical', icon: 'heart-pulse' },
-  { name: 'Salons & spas', icon: 'scissors' },
-  { name: 'Auto repair', icon: 'car' },
-  { name: 'Fitness studios', icon: 'dumbbell' },
+  { name: 'Cleaning & property services', icon: 'sparkles' },
+  { name: 'Healthcare & wellness', icon: 'heart-pulse' },
+  { name: 'Beauty & personal care', icon: 'scissors' },
+  { name: 'Automotive', icon: 'car' },
+  { name: 'Fitness & recreation', icon: 'dumbbell' },
   { name: 'Professional services', icon: 'users' },
-  { name: 'Any business that runs on reviews', icon: 'more-horizontal' },
+  { name: 'Retail, hospitality & more', icon: 'home' },
 ];
 
 export const VALUE_PROPOSITIONS: ValueProposition[] = [

@@ -29,7 +29,7 @@ export function createMetadata({
           url: `${BASE_URL}/images/og-image.png`,
           width: 1200,
           height: 630,
-          alt: 'Nudgli - Bad reviews? Let\'s try to get them taken down',
+          alt: 'Nudgli - Remove bad reviews. Outrank your competitors.',
         },
       ],
       type: 'website',
@@ -44,7 +44,7 @@ export function createMetadata({
 }
 
 export const homeMetadata = createMetadata({
-  title: 'Bad Reviews? Let\'s Try to Get Them Taken Down | Nudgli',
+  title: 'Remove Bad Google Reviews & Outrank Competitors | Nudgli',
   description: 'Nudgli finds Google reviews that may break Google\'s rules, walks you through reporting them, drafts a personal reply for every review and helps you get more. First check free, then $4.99/month.',
   path: '',
 });

@@ -53,8 +53,8 @@ function PanelText({ title, children }: { title: string; children: ReactNode }) 
 
 const STEPS: { title: string; description: string; burst: string; burstColor?: string; visual: ReactNode }[] = [
   {
-    title: "We find the bad ones",
-    description: "Nudgli checks every review on your Google page and flags the 1-stars that break Google's rules.",
+    title: "We find them",
+    description: "The Nudgli Review Score grades every negative review against Google's rules, so you know which ones Google is likely to remove.",
     burst: "FOUND!",
     burstColor: "#FCA5A5",
     visual: (
@@ -66,39 +66,49 @@ const STEPS: { title: string; description: string; burst: string; burstColor?: s
           </div>
           <p className="text-[11px] text-gray-600 mt-1">&ldquo;Never used this company. Stay away.&rdquo;</p>
         </div>
-        <div className="bg-red-50 rounded-xl border-2 border-red-300 p-3">
-          <p className="text-[10px] font-bold text-red-600 uppercase tracking-wide">Breaks Google&apos;s rules</p>
-          <p className="text-xs font-bold text-navy mt-0.5">Never a customer</p>
+        <div className="bg-red-50 rounded-xl border-2 border-red-300 p-3 flex items-center justify-between gap-2">
+          <div>
+            <p className="text-[10px] font-bold text-red-600 uppercase tracking-wide">Breaks Google&apos;s rules</p>
+            <p className="text-xs font-bold text-navy mt-0.5">Fake engagement</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[9px] font-bold text-gray-500 uppercase">Review Score</p>
+            <p className="text-lg font-black text-red-600 leading-none">95</p>
+          </div>
         </div>
       </>
     ),
   },
   {
-    title: "You report them",
-    description: "Tap Report to Google. We show you exactly what to click. Takes about a minute.",
-    burst: "REPORT!",
+    title: "We build the report",
+    description: "The rule it breaks, the reason to pick and the exact steps in Google's tool. You tap submit. We track it until Google decides.",
+    burst: "SUBMIT!",
     burstColor: "#5EEAD4",
     visual: (
-      <>
-        <div className="bg-white rounded-xl border-2 border-navy p-3 opacity-60">
-          <p className="text-[11px] font-bold text-navy">Dana W. <span className="text-amber-500">★☆☆☆☆</span></p>
-          <p className="text-[11px] text-gray-600 mt-1">&ldquo;Never used this company&hellip;&rdquo;</p>
-        </div>
+      <div className="bg-white rounded-xl border-2 border-navy p-3 space-y-2">
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Your report, ready</p>
+        <div className="flex justify-between text-[11px]"><span className="text-gray-500">Rule</span><span className="font-bold text-navy">Fake engagement</span></div>
+        <div className="flex justify-between text-[11px]"><span className="text-gray-500">Reason to pick</span><span className="font-bold text-navy">&ldquo;Fake engagement&rdquo;</span></div>
+        <div className="flex justify-between text-[11px]"><span className="text-gray-500">Evidence</span><span className="font-bold text-navy">&ldquo;Never used this company&rdquo;</span></div>
         <div className="rounded-lg bg-teal border-2 border-navy text-white text-xs font-bold text-center py-2">Report to Google</div>
-      </>
+      </div>
     ),
   },
   {
-    title: "Your stars go up",
-    description: "When Google takes a bad review down, your rating goes up. More stars, more calls.",
-    burst: "4.6★!",
+    title: "You climb",
+    description: "When bad reviews come down and good ones come in, your rating goes up. Google ranks better-rated businesses higher on Maps.",
+    burst: "#1?",
     visual: (
-      <div className="bg-white rounded-xl border-2 border-navy p-4 text-center">
-        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Your Google rating</p>
-        <p className="mt-1 text-2xl font-black text-navy">
+      <div className="bg-white rounded-xl border-2 border-navy p-3">
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide text-center">Your Google rating</p>
+        <p className="mt-1 text-2xl font-black text-navy text-center">
           <span className="text-gray-400 line-through decoration-2">4.2★</span> <span aria-hidden="true">&rarr;</span> <span className="text-teal">4.6★</span>
         </p>
-        <p className="mt-1 text-[10px] text-gray-500">Example: 2 fake 1-stars removed from 20 reviews</p>
+        <div className="mt-2 space-y-1 text-[11px]">
+          <div className="flex justify-between rounded-md bg-mint border border-teal px-2 py-1 font-bold text-navy"><span>1. You</span><span>4.6★</span></div>
+          <div className="flex justify-between rounded-md bg-gray-50 px-2 py-1 text-gray-600"><span>2. Competitor A</span><span>4.5★</span></div>
+          <div className="flex justify-between rounded-md bg-gray-50 px-2 py-1 text-gray-600"><span>3. Competitor B</span><span>4.3★</span></div>
+        </div>
       </div>
     ),
   },
@@ -110,7 +120,7 @@ export function HowItWorks() {
       <AnimateOnScroll animation="fade-slide-up">
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy">How It Works</h2>
-          <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">Three steps. That&apos;s it.</p>
+          <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">You tap one button. Nudgli does the rest.</p>
         </div>
       </AnimateOnScroll>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">

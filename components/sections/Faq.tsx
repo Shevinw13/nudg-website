@@ -4,7 +4,19 @@ import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 const FAQS = [
   {
     q: "Can Nudgli get a bad Google review removed?",
-    a: "Nobody can promise that, and you should be wary of anyone who does. Only Google removes reviews, and only when they break its rules. Nudgli finds the reviews that may qualify, explains why, walks you through Google's own reporting tool, and tracks what Google decides.",
+    a: "That's what Review Shield is for. Google removes reviews that break its rules, and Google makes the final call. Nudgli finds the bad reviews that qualify, builds the report for you and tracks it until Google decides. No one can guarantee a removal, and you should be wary of anyone who does.",
+  },
+  {
+    q: "How does the Nudgli Review Score work?",
+    a: "It's Nudgli's own scoring engine, built around Google's review policies. It combines our rule checks with AI analysis to grade each negative review from 0 to 100 and show the rule it breaks and the exact words. We only recommend reporting the reviews that clear our bar.",
+  },
+  {
+    q: "Why not just report reviews myself?",
+    a: "You can report any review to Google. The hard part is knowing which ones Google will actually remove, choosing the right reason, and keeping track of what happens. Nudgli does all three, so you only spend time on reviews worth reporting.",
+  },
+  {
+    q: "Will removing bad reviews help me rank higher?",
+    a: "It helps your rating, and Google says more reviews and positive ratings can help your local ranking. Nudgli works both sides: Review Shield helps remove bad reviews that break the rules, and Review Boost brings in new good ones.",
   },
   {
     q: "What kinds of reviews can be reported?",
@@ -33,10 +45,6 @@ const FAQS = [
   {
     q: "How much does it cost?",
     a: "Your first review check is free. After that it's $4.99 a month or $39.99 a year, with a 7-day free trial through the App Store. Cancel anytime in your Apple ID settings.",
-  },
-  {
-    q: "Does it work for my business?",
-    a: "If customers find you on Google, yes. Nudgli works for any business with a Google Business Profile: trades, cleaning, dental, salons, auto repair, fitness, professional services and more. It's for iPhone in the US.",
   },
   {
     q: "Is Nudgli part of Google?",

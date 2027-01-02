@@ -3,6 +3,8 @@ import { HowItWorks } from '@/components/sections/HowItWorks';
 import { DemoVideo } from '@/components/sections/DemoVideo';
 import { ReviewShield } from '@/components/sections/ReviewShield';
 import { Replies } from '@/components/sections/Replies';
+import { Suite } from '@/components/sections/Suite';
+import { GetReviews } from '@/components/sections/GetReviews';
 import { SocialProof } from '@/components/sections/SocialProof';
 import { Comparison } from '@/components/sections/Comparison';
 import { Pricing } from '@/components/sections/Pricing';
@@ -40,9 +42,11 @@ export default function HomePage() {
       <DemoVideo />
       <HowItWorks />
       <SocialProof />
-      <Comparison />
+      <Suite />
       <ReviewShield />
+      <GetReviews />
       <Replies />
+      <Comparison />
       <Pricing />
       <Faq />
       <FounderNote />

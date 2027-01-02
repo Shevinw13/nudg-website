@@ -17,7 +17,7 @@ export function Pricing() {
       <div className="text-center mb-12">
         <AnimateOnScroll animation="fade-slide-up">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">
-            One plan. Everything included.
+            All four tools. One price.
           </h2>
           <p className="text-lg text-gray-600">
             Your first check is free. Then try everything free for 7 days.
@@ -51,7 +51,7 @@ export function Pricing() {
       <AnimateOnScroll animation="fade-slide-up">
         <div className="max-w-4xl mx-auto mt-12 rounded-2xl bg-mint p-6 md:p-8">
           <p className="text-center text-lg font-bold text-navy mb-6">
-            Protecting your reviews shouldn&apos;t cost hundreds.
+            Less than one removal service charges for a single review.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {PRICE_COMPARISON.map((item) => (

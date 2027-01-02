@@ -5,16 +5,16 @@ import { APP_STORE_URL } from "@/lib/constants";
 
 const HERO_STEPS = [
   {
-    title: "We find your bad reviews",
-    description: "Nudgli spots the 1-star reviews that break Google's rules: fake, spam, competitors, abuse.",
+    title: "We find the bad reviews Google should remove",
+    description: "The Nudgli Review Score checks every negative review against Google's rules and tells you which ones are worth reporting.",
   },
   {
-    title: "You report them in minutes",
-    description: "We show you exactly what to click in Google's report tool. Google reviews it.",
+    title: "We build the report. You tap submit.",
+    description: "The rule it breaks, the reason to pick, the exact steps. Then we track it until Google decides.",
   },
   {
-    title: "Your stars go up",
-    description: "Every bad review that comes down raises your rating. Two fake 1-stars off a 4.2★ page with 20 reviews makes it a 4.6★.",
+    title: "You climb past your competitors",
+    description: "Fewer bad reviews and more good ones lift your stars, and Google ranks businesses with better ratings higher.",
   },
 ];
 
@@ -22,17 +22,16 @@ export function Hero() {
   return (
     <SectionWrapper id="hero" background="white">
       <div className="flex flex-col lg:flex-row lg:items-center lg:gap-16">
-        {/* Text content — left column on desktop */}
         <div className="flex-1 text-center lg:text-left">
           <AnimateOnScroll animation="fade-slide-up">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy leading-[1.1] tracking-tight">
-              Bad reviews?{" "}
-              <span className="text-teal">Let&apos;s try to get them taken down.</span>
+              Remove bad reviews.{" "}
+              <span className="text-teal">Outrank your competitors.</span>
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
             <p className="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed mx-auto lg:mx-0">
-              Fewer bad reviews means more stars. More stars means more calls.
+              Nudgli finds the negative Google reviews that break Google&apos;s rules and builds the report to get them taken down. Then it helps you collect new 5-star reviews, so you move up Google Maps.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
               <a
@@ -47,7 +46,7 @@ export function Hero() {
                 href="#how-it-works"
                 className="inline-flex items-center justify-center min-h-[52px] px-6 rounded-xl bg-white text-navy text-base font-bold border-[2.5px] border-navy hover:-translate-y-0.5 transition-transform"
               >
-                See how it works
+                Watch it work
               </a>
             </div>
             <p className="mt-3 text-sm text-gray-500">
@@ -69,13 +68,12 @@ export function Hero() {
           </AnimateOnScroll>
         </div>
 
-        {/* Phone mockup — right column on desktop */}
         <div className="mt-12 lg:mt-0 flex flex-col items-center lg:flex-1">
           <AnimateOnScroll animation="slide-up" delay={200}>
             <div className="hover:scale-[1.02] transition-transform duration-300">
               <PhoneMockup
                 imageSrc="/images/app2/home.png"
-                imageAlt="Nudgli home screen: 2 reviews may break Google's rules, with a 4.6 star rating from 87 reviews. Dana's review is flagged as fake engagement at 95% confidence and Kyle's for harassment, each recommended for reporting."
+                imageAlt="Nudgli home screen: 2 reviews may break Google's rules, with a 4.6 star rating from 87 reviews. Dana's 1-star review is flagged as fake engagement at 95% confidence and Kyle's for harassment, each recommended for reporting."
                 className="w-[320px] md:w-[380px] lg:w-[400px]"
                 priority={true}
               />

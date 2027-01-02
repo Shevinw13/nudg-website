@@ -26,11 +26,11 @@ export function BottomCta() {
 
           {/* Headline */}
           <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
-            Bad reviews? Let&apos;s try to get them taken down.
+            Remove bad reviews. Outrank your competitors.
           </h2>
 
           <p className="text-lg text-white/70 mb-8 max-w-lg">
-            Download Nudgli and see which of your bad reviews can be reported. Your first check is free.
+            See which of your bad reviews Google should remove. Your first check is free.
           </p>
 
           <AppStoreBadge height={56} />
