@@ -2,20 +2,16 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
 const OLD_WAY = [
-  "Check Google yourself and hope you notice new reviews",
-  "Read Google's policy pages and guess whether a review qualifies",
-  "Hunt for where and how to report it",
-  "Lose track of what you reported and what Google decided",
-  "Write every reply from scratch, or skip them",
-  "Or pay a removal service, often $99 to $800 per review*",
+  "Bad reviews sit there and drag your stars down",
+  "You guess whether Google will take one down",
+  "You can't find where or how to report it",
+  "Or you pay a removal service $99 to $800 per review*",
 ];
 
 const NUDGLI_WAY = [
-  "Every new review checked against Google's rules",
-  "See which rule a review may break, and why",
-  "Step-by-step help in Google's own reporting tool",
-  "Each report tracked, with Google's decision",
-  "A personal reply drafted for every review",
+  "We find the bad reviews that break Google's rules",
+  "We tell you why each one should come down",
+  "We show you exactly how to report it",
   "$4.99 a month after a 7-day free trial",
 ];
 
@@ -24,10 +20,10 @@ export function Comparison() {
     <SectionWrapper id="comparison" background="gray">
       <AnimateOnScroll animation="fade-slide-up">
         <h2 className="text-3xl md:text-4xl font-bold text-navy text-center mb-4">
-          You don&apos;t have to figure out Google&apos;s review process alone.
+          Stop living with bad reviews.
         </h2>
         <p className="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
-          Nudgli does the checking, the paperwork and the follow-up. Google still decides.
+          Nudgli finds them and shows you how to report them. Google decides.
         </p>
       </AnimateOnScroll>
 

@@ -5,24 +5,16 @@ import { APP_STORE_URL } from "@/lib/constants";
 
 const HERO_STEPS = [
   {
-    title: "Catch the bad reviews that break the rules",
-    description:
-      "Every new negative review is checked for fake engagement, spam, competitor attacks, harassment and other things Google doesn't allow. You see which rule it breaks and why.",
+    title: "We find your bad reviews",
+    description: "Nudgli spots the 1-star reviews that break Google's rules: fake, spam, competitors, abuse.",
   },
   {
-    title: "Report them for removal",
-    description:
-      "Step-by-step help through Google's own reporting tool. Nudgli keeps track of every report and tells you what Google decides.",
+    title: "You report them in minutes",
+    description: "We show you exactly what to click in Google's report tool. Google reviews it.",
   },
   {
-    title: "Reply to every review",
-    description:
-      "A personal reply written for each review, good or bad. Edit it, then post it to Google in one tap.",
-  },
-  {
-    title: "Get more reviews",
-    description:
-      "Text your review link from your own phone, share it, or show a QR code at the counter.",
+    title: "Your stars go up",
+    description: "Every bad review that comes down raises your rating. Two fake 1-stars off a 4.2★ page with 20 reviews makes it a 4.6★.",
   },
 ];
 
@@ -34,13 +26,13 @@ export function Hero() {
         <div className="flex-1 text-center lg:text-left">
           <AnimateOnScroll animation="fade-slide-up">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy leading-[1.1] tracking-tight">
-              Bad Google review?{" "}
-              <span className="text-teal">See if you can get it removed.</span>
+              Bad reviews?{" "}
+              <span className="text-teal">Let&apos;s try to get them taken down.</span>
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll animation="fade-slide-up" delay={100}>
             <p className="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed mx-auto lg:mx-0">
-              Fake 1-stars, competitor attacks, abusive rants, reviews from people who were never your customer. Nudgli finds the negative reviews that may break Google&apos;s rules and walks you through getting them taken down. For the rest, it helps you reply and bring in more good reviews.
+              Fewer bad reviews means more stars. More stars means more calls.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
               <a

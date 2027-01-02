@@ -5,7 +5,7 @@ import { Burst } from "@/components/sections/HowItWorks";
 import { APP_STORE_URL } from "@/lib/constants";
 
 export const SHIELD_VIDEO_LABEL =
-  "25-second screen recording of the Nudgli app with an example plumbing business. Home shows two reviews that may break Google's rules. One review, which posts the owner's home address, is flagged for harassment with the reason and evidence. Report to Google shows four steps in Google's own review tool. Then a genuine 2-star review about a late technician gets a personal reply drafted for it, ready to edit and post.";
+  "15-second screen recording of the Nudgli app with an example plumbing business rated 4.2 stars. A 1-star review from someone who says they never used the company is flagged. The owner taps Report to Google and sees the steps. A card says Google took it down a few days later, and the app shows All clear with the rating up to 4.4 stars.";
 
 // Real screen recording of the app, right under the hero so visitors see the product first.
 export function DemoVideo() {
@@ -18,10 +18,10 @@ export function DemoVideo() {
               Watch
             </span>
             <h3 className="mt-4 text-3xl md:text-4xl font-black text-navy leading-tight">
-              See Review Shield in 25 seconds.
+              Watch a bad review come down.
             </h3>
             <p className="mt-4 text-lg text-gray-600 leading-relaxed">
-              A review posts the owner&apos;s home address. Nudgli flags it, explains which rule it breaks and shows how to report it. Then it writes a reply for a real customer&apos;s complaint.
+              A fake 1-star shows up. You tap Report to Google. Google takes it down. Your rating goes from 4.2★ to 4.4★.
             </p>
           </div>
 
@@ -35,7 +35,7 @@ export function DemoVideo() {
                 className="block w-full aspect-[720/1566] object-cover"
               />
             </div>
-            <p className="mt-4 text-center text-xs text-gray-500">Real app, example business and reviews.</p>
+            <p className="mt-4 text-center text-xs text-gray-500">Real app. Example business. Google decides every report.</p>
           </div>
 
           <div className="mt-6 text-center">

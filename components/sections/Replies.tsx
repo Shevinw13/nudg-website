@@ -34,10 +34,10 @@ export function Replies() {
       <AnimateOnScroll animation="fade-slide-up">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-3">
-            Great service deserves a great reply.
+            For the bad reviews that stay, reply like a pro.
           </h2>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            89% of people expect owners to reply to reviews. Nudgli drafts a personal reply for every one, good or bad, so it takes seconds instead of a night at the kitchen table.
+            Some bad reviews are from real customers. A calm, personal reply shows the next customer you care. Nudgli writes it for you.
           </p>
         </div>
       </AnimateOnScroll>

@@ -36,10 +36,10 @@ export function ReviewShield() {
             <span className="text-sm font-medium text-white">Included in every plan · 7-day free trial</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Not every review plays by the rules.
+            Not every bad review has to stay.
           </h2>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Fake, spammy and abusive reviews can drag your rating down. Review Shield finds the ones that may break Google&apos;s rules and gives you a clear path to report them.
+            Fake, spam, competitor and abusive 1-stars break Google&apos;s rules. Review Shield finds them and shows you how to report them.
           </p>
         </div>
       </AnimateOnScroll>

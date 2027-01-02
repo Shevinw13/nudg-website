@@ -11,8 +11,8 @@ const STATS = [
     href: "https://www.brightlocal.com/research/local-consumer-review-survey/",
   },
   {
-    number: "89%",
-    text: "expect business owners to respond to reviews, and 50% are put off by generic, templated replies",
+    number: "77%",
+    text: "say negative reviews make them less likely to choose a business",
     source: "BrightLocal Local Consumer Review Survey, 2026",
     href: "https://www.brightlocal.com/research/local-consumer-review-survey/",
   },
@@ -30,10 +30,10 @@ export function SocialProof() {
       <AnimateOnScroll animation="fade-slide-up">
         <div className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-navy text-center mb-4">
-            Your Google rating wins or loses the call.
+            Bad reviews cost you calls.
           </h2>
           <p className="text-gray-500 text-center mb-10 max-w-2xl mx-auto">
-            97% of people read reviews before choosing a local business. Here&apos;s what they look for.
+            97% of people read reviews before they pick a business. Every bad one counts.
           </p>
           <div className="rounded-3xl bg-navy text-white px-6 py-10 md:px-10 md:py-12 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-white/15">
             {STATS.map((stat) => (
