@@ -2,7 +2,10 @@ import { Hero } from '@/components/sections/Hero';
 import { HowItWorks } from '@/components/sections/HowItWorks';
 import { DemoVideo } from '@/components/sections/DemoVideo';
 import { ReviewShield } from '@/components/sections/ReviewShield';
-import { CustomerList } from '@/components/sections/CustomerList';
+import { Replies } from '@/components/sections/Replies';
+import { Suite } from '@/components/sections/Suite';
+import { IndustryStrip } from '@/components/sections/IndustryStrip';
+import { GetReviews } from '@/components/sections/GetReviews';
 import { SocialProof } from '@/components/sections/SocialProof';
 import { Comparison } from '@/components/sections/Comparison';
 import { Pricing } from '@/components/sections/Pricing';
@@ -18,7 +21,7 @@ const APP_JSON_LD = {
   name: 'Nudgli',
   url: 'https://www.nudgli.app',
   description:
-    'Get more Google reviews with one text, keep every customer in one simple list, and get help with unfair reviews. Built for service businesses.',
+    'Find Google reviews that may break Google\'s rules and report them, reply to every review with a personal AI draft, and get more reviews. For any business that runs on Google reviews.',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'iOS',
   installUrl: APP_STORE_URL,
@@ -29,21 +32,23 @@ const APP_JSON_LD = {
     address: { '@type': 'PostalAddress', addressLocality: 'Atlanta', addressRegion: 'GA', addressCountry: 'US' },
   },
   offers: [
-    { '@type': 'Offer', name: 'Starter', price: '19.99', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Growth', price: '39.99', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Pro', price: '69.99', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Monthly', price: '4.99', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Yearly', price: '39.99', priceCurrency: 'USD' },
   ],
 };
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <IndustryStrip />
+      <SocialProof />
       <DemoVideo />
       <HowItWorks />
-      <SocialProof />
-      <Comparison />
+      <Suite />
       <ReviewShield />
-      <CustomerList />
+      <GetReviews />
+      <Replies />
+      <Comparison />
       <Pricing />
       <Faq />
       <FounderNote />

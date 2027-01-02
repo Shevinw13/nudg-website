@@ -50,10 +50,10 @@ export function FounderNote() {
                 My family in the trades and construction works the same way. They show up, do the job right, and count on happy customers to pass their name along. For a long time, that was enough.
               </p>
               <p>
-                Now the next customer checks Google first. A crew that does careful work can lose the call to a crew with more stars, just because their happy customers never got around to posting. Nobody asked them.
+                Now the next customer checks Google first. A crew that does careful work can lose the call over one review from someone who was never a customer, or a competitor&apos;s fake 1-star. Most owners don&apos;t know which reviews Google will take down, or how to ask.
               </p>
               <p>
-                That&apos;s the gap Nudgli fills. One text after the job asks how it went. If they loved it, you send your Google link while the job is fresh. If something went wrong, you hear it from them first and get the chance to make it right.
+                That&apos;s the gap Nudgli fills. It spots the reviews that may break Google&apos;s rules and walks you through reporting them. For real customers, good or bad, it helps you reply like you would in person. And it makes asking every customer for a review take seconds, so your stars match your work.
               </p>
               <p>
                 Nudgli is a small business too. It&apos;s me, here in Atlanta. If something isn&apos;t working or you have an idea, email me at{" "}

@@ -10,13 +10,13 @@ export function Footer() {
           <div className="lg:col-span-1">
             {/* Nudgli logo */}
             <div className="mb-4">
-              <img src="/images/applogo.png" alt="Nudgli logo" width={40} height={40} className="rounded-lg" />
+              <img src="/images/nudgli-logo.png" alt="Nudgli logo" width={40} height={40} className="rounded-lg" />
               <span className="block text-2xl font-bold tracking-tight text-white mt-2">
                 nudgli
               </span>
             </div>
             <p className="text-teal text-sm font-medium">
-              Your best customers want to help. They just need a nudge.
+              Protect your stars. Protect your business.
             </p>
           </div>
 
@@ -91,6 +91,9 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-white/10">
           <p className="text-sm text-white/60 text-center">
             &copy; {new Date().getFullYear()} Nudgli. All rights reserved.
+          </p>
+          <p className="text-xs text-white/40 text-center mt-2 max-w-2xl mx-auto">
+            Nudgli is not affiliated with or endorsed by Google. Google and Google Business Profile are trademarks of Google LLC. Google makes every decision on reported reviews.
           </p>
         </div>
       </div>

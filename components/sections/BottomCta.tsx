@@ -4,8 +4,8 @@ import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { AppStoreBadge } from "@/components/ui/AppStoreBadge";
 
 const trustIndicators = [
-  "Review Shield included with Growth & Pro",
-  "7-day free trial on all paid plans",
+  "First check free",
+  "7-day free trial",
   "Cancel anytime",
 ];
 
@@ -16,7 +16,7 @@ export function BottomCta() {
         <div className="flex flex-col items-center text-center">
           {/* Nudgli logo */}
           <img
-            src="/images/applogo.png"
+            src="/images/nudgli-logo.png"
             alt=""
             width={48}
             height={48}
@@ -26,11 +26,11 @@ export function BottomCta() {
 
           {/* Headline */}
           <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
-            Get Nudgli on the App Store
+            Remove bad reviews. Outrank your competitors.
           </h2>
 
           <p className="text-lg text-white/70 mb-8 max-w-lg">
-            Download Nudgli and try any plan free for 7 days.
+            See which of your bad reviews Google should remove. Your first check is free.
           </p>
 
           <AppStoreBadge height={56} />

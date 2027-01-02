@@ -245,8 +245,8 @@ export function ReviewCheck({ code }: { code: string }) {
               </p>
             ) : (
               <p className="mt-4 text-white/80">
-                Fastest way to close a big gap: import your past customers from Contacts or a spreadsheet and ask them
-                too. Every happy customer you never asked is a review waiting to happen.
+                Fastest way to close a big gap: text your review link to past customers too, right from your own phone.
+                Every happy customer you never asked is a review waiting to happen.
               </p>
             )}
           </>
@@ -300,7 +300,7 @@ function HowItWorks() {
   return (
     <section className="mt-10" aria-labelledby="how-title">
       <h2 id="how-title" className="text-xl md:text-2xl font-bold text-navy">
-        How Nudgli gets you more and better reviews
+        How Nudgli protects and grows your Google reviews
       </h2>
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
         {VALUE_PROPOSITIONS.map((v) => (
@@ -321,8 +321,8 @@ function Cta() {
   return (
     <div className="mt-8 rounded-2xl bg-mint p-6 flex flex-col sm:flex-row sm:items-center gap-4">
       <div className="flex-1">
-        <p className="text-lg font-bold text-navy">Start getting more 5-star reviews</p>
-        <p className="text-gray-600">Free 7-day trial. Set up in a few minutes.</p>
+        <p className="text-lg font-bold text-navy">See which of your reviews may break Google&apos;s rules</p>
+        <p className="text-gray-600">Your first check is free. Then $4.99/month after a 7-day free trial.</p>
       </div>
       <AppStoreBadge />
     </div>

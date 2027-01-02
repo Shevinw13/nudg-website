@@ -1,10 +1,8 @@
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { Icon } from "@/components/ui/Icon";
 
-// Comic-style How It Works. Demo data only; message text mirrors what the app actually sends.
+// Comic-style How It Works. Example data; wording mirrors what the app shows.
 
 const HALFTONE: CSSProperties = {
   backgroundImage: "radial-gradient(rgba(11,29,58,0.12) 1.2px, transparent 1.2px)",
@@ -33,20 +31,6 @@ export function Burst({ text, className = "", color = "#FBBF24" }: { text: strin
   );
 }
 
-// Comic speech bubble with a tail
-function Speech({ children, className = "", tail = "left" }: { children: ReactNode; className?: string; tail?: "left" | "right" }) {
-  return (
-    <div className={`absolute z-10 ${className}`}>
-      <div className="relative bg-white border-[2.5px] border-navy rounded-2xl px-3 py-1.5 text-xs font-bold text-navy shadow-[3px_3px_0_0_#0B1D3A]">
-        {children}
-        <span
-          aria-hidden="true"
-          className={`absolute -bottom-[9px] ${tail === "left" ? "left-4" : "right-4"} w-4 h-4 bg-white border-r-[2.5px] border-b-[2.5px] border-navy rotate-45`}
-        />
-      </div>
-    </div>
-  );
-}
 
 // Narration caption box, like the top-left of a comic panel
 function Caption({ step }: { step: number }) {
@@ -57,20 +41,6 @@ function Caption({ step }: { step: number }) {
   );
 }
 
-function Bubble({ from, children }: { from: "business" | "customer"; children: ReactNode }) {
-  const isBusiness = from === "business";
-  return (
-    <div className={`flex ${isBusiness ? "justify-start" : "justify-end"}`}>
-      <div
-        className={`max-w-[85%] rounded-2xl px-3 py-2 text-[11px] leading-snug border-2 border-navy ${
-          isBusiness ? "bg-white text-navy rounded-bl-md" : "bg-teal text-white font-bold rounded-br-md"
-        }`}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
 
 function PanelText({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -81,151 +51,94 @@ function PanelText({ title, children }: { title: string; children: ReactNode }) 
   );
 }
 
-const PHONE_STEPS: { title: string; description: string; burst: string; burstColor?: string; visual: ReactNode }[] = [
+const STEPS: { title: string; description: string; burst: string; burstColor?: string; visual: ReactNode }[] = [
   {
-    title: "They reply with a rating",
-    description: "Your customer rates you 1 to 5 by text. No app or link needed. Every answer comes into your Nudgli inbox.",
-    burst: "BZZT!",
-    visual: (
-      <>
-        <Bubble from="business">
-          Hi Jane, thanks for trusting Mitchell Plumbing with your recent job. How would you rate your experience? Just reply with a number.
-        </Bubble>
-        <Bubble from="customer">5</Bubble>
-        <Bubble from="business">Thanks so much — that really means a lot to us!</Bubble>
-      </>
-    ),
-  },
-  {
-    title: "If they're thrilled, send your Google link",
-    description: "You get an alert with every rating. If someone is thrilled, send them your Google review link while the job is fresh.",
-    burst: "DING!",
-    burstColor: "#5EEAD4",
+    title: "We find them",
+    description: "The Nudgli Review Score grades every negative review against Google's rules, so you know which ones Google is likely to remove.",
+    burst: "FOUND!",
+    burstColor: "#FCA5A5",
     visual: (
       <>
         <div className="bg-white rounded-xl border-2 border-navy p-3">
           <div className="flex items-center justify-between">
-            <p className="text-[10px] font-bold text-navy">Nudgli</p>
-            <p className="text-[10px] text-gray-400">now</p>
+            <p className="text-[11px] font-bold text-navy">Dana W.</p>
+            <p className="text-[10px] text-amber-500">★☆☆☆☆</p>
           </div>
-          <p className="text-xs text-navy mt-1">
-            Jane rated you <span className="text-amber-400">★★★★★</span>
-          </p>
+          <p className="text-[11px] text-gray-600 mt-1">&ldquo;Never used this company. Stay away.&rdquo;</p>
         </div>
-        <div className="rounded-lg bg-teal border-2 border-navy text-white text-xs font-bold text-center py-2">Send Google Link</div>
-        <Bubble from="business">If you&apos;d like to leave us a Google review, it means the world: g.page/r/…</Bubble>
+        <div className="bg-red-50 rounded-xl border-2 border-red-300 p-3 flex items-center justify-between gap-2">
+          <div>
+            <p className="text-[10px] font-bold text-red-600 uppercase tracking-wide">Breaks Google&apos;s rules</p>
+            <p className="text-xs font-bold text-navy mt-0.5">Fake engagement</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[9px] font-bold text-gray-500 uppercase">Review Score</p>
+            <p className="text-lg font-black text-red-600 leading-none">95</p>
+          </div>
+        </div>
       </>
     ),
   },
   {
-    title: "See problems the same day",
-    description: "If someone isn't happy, you see it right away and can call them while you can still fix it.",
-    burst: "FIX IT!",
-    burstColor: "#FCA5A5",
+    title: "We build the report",
+    description: "The rule it breaks, the reason to pick and the exact steps in Google's tool. You tap submit. We track it until Google decides.",
+    burst: "SUBMIT!",
+    burstColor: "#5EEAD4",
     visual: (
-      <>
-        <Bubble from="customer">2</Bubble>
-        <Bubble from="business">We&apos;re sorry to hear that. Would you mind sharing what went wrong so we can do better?</Bubble>
-        <div className="bg-white rounded-xl border-2 border-amber-400 p-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold text-amber-600">Needs attention</p>
-            <p className="text-xs text-navy">&ldquo;Showed up late&rdquo;</p>
-          </div>
-          <span className="rounded-full bg-mint border-2 border-navy text-navy text-[10px] font-bold px-3 py-0.5">Call</span>
+      <div className="bg-white rounded-xl border-2 border-navy p-3 space-y-2">
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Your report, ready</p>
+        <div className="flex justify-between text-[11px]"><span className="text-gray-500">Rule</span><span className="font-bold text-navy">Fake engagement</span></div>
+        <div className="flex justify-between text-[11px]"><span className="text-gray-500">Reason to pick</span><span className="font-bold text-navy">&ldquo;Fake engagement&rdquo;</span></div>
+        <div className="flex justify-between text-[11px]"><span className="text-gray-500">Evidence</span><span className="font-bold text-navy">&ldquo;Never used this company&rdquo;</span></div>
+        <div className="rounded-lg bg-teal border-2 border-navy text-white text-xs font-bold text-center py-2">Report to Google</div>
+      </div>
+    ),
+  },
+  {
+    title: "You climb",
+    description: "When bad reviews come down and good ones come in, your rating goes up. Google ranks better-rated businesses higher on Maps.",
+    burst: "#1?",
+    visual: (
+      <div className="bg-white rounded-xl border-2 border-navy p-3">
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide text-center">Your Google rating</p>
+        <p className="mt-1 text-2xl font-black text-navy text-center">
+          <span className="text-gray-400 line-through decoration-2">4.2★</span> <span aria-hidden="true">&rarr;</span> <span className="text-teal">4.6★</span>
+        </p>
+        <div className="mt-2 space-y-1 text-[11px]">
+          <div className="flex justify-between rounded-md bg-mint border border-teal px-2 py-1 font-bold text-navy"><span>1. You</span><span>4.6★</span></div>
+          <div className="flex justify-between rounded-md bg-gray-50 px-2 py-1 text-gray-600"><span>2. Competitor A</span><span>4.5★</span></div>
+          <div className="flex justify-between rounded-md bg-gray-50 px-2 py-1 text-gray-600"><span>3. Competitor B</span><span>4.3★</span></div>
         </div>
-      </>
+      </div>
     ),
   },
 ];
-
-export const STORY_VIDEO_LABEL =
-  "50-second video: a plumber loses calls to a competitor with more reviews. With Nudgli he texts each customer after the job and sends his Google review link with one tap. If a customer is unhappy, he hears about it right away. Review Shield helps him report an unfair review to Google, and his rating climbs until customers call him.";
 
 export function HowItWorks() {
   return (
     <SectionWrapper id="how-it-works-steps" background="mint" sectionClassName="pt-6 lg:pt-10">
       <AnimateOnScroll animation="fade-slide-up">
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy">
-            How It Works
-          </h2>
-          <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">
-            You do great work. Your happy customers forget to post. Nudgli asks for you, in about 10 seconds.
-          </p>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy">How It Works</h2>
+          <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">You tap one button. Nudgli does the rest.</p>
         </div>
       </AnimateOnScroll>
-
-      <div className="max-w-6xl mx-auto space-y-10">
-        {/* Row 1: the two illustrated panels */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8">
-          <AnimateOnScroll animation="fade-slide-up" className="h-full">
-            <div className={`${PANEL} h-full p-4`}>
-              <Caption step={1} />
-              <div className="relative rounded-xl overflow-hidden border-[2.5px] border-navy max-w-[320px] mx-auto -rotate-1">
-                <Image
-                  src="/images/comic/job-done.png"
-                  alt="Illustration of a service pro shaking hands with a happy customer after finishing a job"
-                  width={270}
-                  height={184}
-                  className="w-full h-auto"
-                />
-                <Speech className="top-2 right-2" tail="right">Wow, great work!</Speech>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+        {STEPS.map((step, i) => (
+          <AnimateOnScroll key={step.title} animation="fade-slide-up" delay={i * 100} className="h-full">
+            <div className={`${PANEL} h-full p-4 flex flex-col`}>
+              <Caption step={i + 1} />
+              <Burst text={step.burst} color={step.burstColor} className="-top-8 -right-2 md:-right-5" />
+              <div className="rounded-xl border-[2.5px] border-navy p-4 pt-6 flex flex-col justify-center gap-2 md:min-h-[13rem]" style={HALFTONE}>
+                {step.visual}
               </div>
               <div className="mt-4">
-                <PanelText title="Finish the job">Do great work, exactly like you already do. Your customer is happy.</PanelText>
+                <PanelText title={step.title}>{step.description}</PanelText>
               </div>
             </div>
           </AnimateOnScroll>
-
-          <AnimateOnScroll animation="fade-slide-up" delay={100} className="h-full">
-            <div className={`${PANEL} h-full p-4`}>
-              <Caption step={2} />
-              <Burst text="10 SEC!" className="-top-8 -right-2 md:-right-5" />
-              <div className="relative max-w-[320px] mx-auto rotate-1">
-                <div className="rounded-xl overflow-hidden border-[2.5px] border-navy">
-                  <Image
-                    src="/images/comic/in-truck.png"
-                    alt="Illustration of a service pro in his truck sending a review request from his phone"
-                    width={258}
-                    height={180}
-                    className="w-full h-auto"
-                  />
-                </div>
-                <div className="absolute -bottom-4 -right-3 w-36 bg-white rounded-xl border-[2.5px] border-navy shadow-[3px_3px_0_0_#0B1D3A] p-2 space-y-1 rotate-3">
-                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wide">Review request</p>
-                  <p className="text-[11px] font-bold text-navy">Jane Smith</p>
-                  <p className="text-[10px] text-gray-500">(555) 123-4567</p>
-                  <div className="rounded-md bg-teal text-white text-[10px] font-bold text-center py-1">Send</div>
-                </div>
-              </div>
-              <div className="mt-6">
-                <PanelText title="Ask for the review with one text">
-                  After a job, type in the customer&apos;s name and number. They get a text from your business asking how you did, 1 to 5. That&apos;s about 10 seconds of your time.
-                </PanelText>
-              </div>
-            </div>
-          </AnimateOnScroll>
-        </div>
-
-        {/* Row 2: what happens next */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
-          {PHONE_STEPS.map((step, i) => (
-            <AnimateOnScroll key={step.title} animation="fade-slide-up" delay={i * 100} className="h-full">
-              <div className={`${PANEL} h-full p-4 flex flex-col`}>
-                <Caption step={i + 3} />
-                <Burst text={step.burst} color={step.burstColor} className="-top-8 -right-2 md:-right-5" />
-                <div className="rounded-xl border-[2.5px] border-navy p-4 pt-6 flex flex-col justify-center gap-2 md:min-h-[15rem]" style={HALFTONE}>
-                  {step.visual}
-                </div>
-                <div className="mt-4">
-                  <PanelText title={step.title}>{step.description}</PanelText>
-                </div>
-              </div>
-            </AnimateOnScroll>
-          ))}
-        </div>
+        ))}
       </div>
-
     </SectionWrapper>
   );
 }

@@ -30,10 +30,10 @@ export const BRAND = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Products', href: '#products' },
   { label: 'Review Shield', href: '#review-shield' },
-  { label: 'Customers', href: '#customers' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'How-To Video', href: '/how-to' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export const STEPS: Step[] = [
@@ -121,66 +121,67 @@ export const FEATURES: Feature[] = [
   },
 ];
 
+// Nudgli 2.0: one plan, billed monthly or yearly through the App Store.
+// Must match App Store Connect exactly (com.nudgli.app.shield.monthly / .annual).
+const PLAN_FEATURES = [
+  'Review Shield: bad reviews found, reports built, tracked to the end',
+  'Review Boost: text, QR code and share link for new reviews',
+  'Review Reply: a personal AI reply for every review',
+  'Review Pulse: rating, review and removal trends',
+];
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: 'starter',
-    name: 'Starter',
-    price: '$19.99/mo',
-    smsQuota: '50 review requests/month',
-    description: 'Best for solo operators just getting started',
+    id: 'monthly',
+    name: 'Monthly',
+    price: '$4.99/mo',
+    smsQuota: 'after your 7-day free trial',
+    description: 'Everything in Nudgli, billed monthly.',
     highlighted: false,
-    features: ['Two ways to send: ask for a rating first, or send your Google link', 'Feedback inbox', 'Dashboard with your results', 'Push alerts', 'Review Shield not included'],
+    features: PLAN_FEATURES,
   },
   {
-    id: 'growth',
-    name: 'Growth',
-    price: '$39.99/mo',
-    smsQuota: '200 review requests/month',
-    description: 'Best for growing businesses that want to protect their Google page',
+    id: 'yearly',
+    name: 'Yearly',
+    price: '$39.99/yr',
+    smsQuota: 'after your 7-day free trial',
+    description: 'Everything in Nudgli. Works out to $3.33 a month.',
     highlighted: true,
-    badge: 'Most Popular',
-    features: ['Review Shield: daily checks of your Google reviews', 'Help reporting fake or unfair reviews to Google', 'Polite reply drafts for negative reviews', 'Everything in Starter', '7-day free trial'],
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    price: '$69.99/mo',
-    smsQuota: '500 review requests/month',
-    description: 'Best for busy crews and high-volume businesses',
-    highlighted: false,
-    features: ['Everything in Growth', 'Priority support', 'More review requests every month'],
+    badge: 'Save 33%',
+    features: PLAN_FEATURES,
   },
 ];
 
 export const INDUSTRIES: Industry[] = [
-  { name: 'Plumbing', icon: 'wrench' },
-  { name: 'HVAC', icon: 'thermometer' },
-  { name: 'Electrical', icon: 'zap' },
-  { name: 'Roofing', icon: 'home' },
-  { name: 'Landscaping & Lawn Care', icon: 'tree' },
-  { name: 'Any business that runs on reviews', icon: 'more-horizontal' },
+  { name: 'Home services & trades', icon: 'wrench' },
+  { name: 'Cleaning & property services', icon: 'sparkles' },
+  { name: 'Healthcare & wellness', icon: 'heart-pulse' },
+  { name: 'Beauty & personal care', icon: 'scissors' },
+  { name: 'Automotive', icon: 'car' },
+  { name: 'Fitness & recreation', icon: 'dumbbell' },
+  { name: 'Professional services', icon: 'users' },
+  { name: 'Retail, hospitality & more', icon: 'home' },
 ];
 
 export const VALUE_PROPOSITIONS: ValueProposition[] = [
   {
+    icon: 'shield',
+    title: 'Review Shield',
+    description: "Checks every new review against Google's rules and walks you through reporting the ones that may break them. Google makes the final call.",
+  },
+  {
+    icon: 'reply',
+    title: 'A reply for every review',
+    description: 'A personal reply drafted for each review, good or bad. Edit it, then post it to Google.',
+  },
+  {
     icon: 'star',
-    title: 'More 5-Star Reviews',
-    description: 'One tap sends your Google link. Customers review you in seconds.',
+    title: 'More 5-star reviews',
+    description: 'Text your review link from your own phone, share it, or show a QR code. Ask every customer.',
   },
   {
     icon: 'trending-up',
-    title: 'Better Ratings',
-    description: 'Hear from unhappy customers first, so you can make it right.',
-  },
-  {
-    icon: 'shield',
-    title: 'Review Shield',
-    description: 'AI detects policy violations and helps you get unfair reviews removed. Try it free for 7 days; included with Growth and Pro.',
-  },
-  {
-    icon: 'users',
-    title: 'Customers in Your Pocket',
-    description: 'Every customer you text is saved with their rating, job notes and history.',
+    title: 'See your progress',
+    description: 'Your rating, new reviews and report outcomes over time, all in one place.',
   },
 ];
 
